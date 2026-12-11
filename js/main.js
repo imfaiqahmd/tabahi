@@ -98,8 +98,21 @@ const go = n => {
   if (typeof autoFans === 'function') autoFans();
 };
 const scroller = () => pages[cur].querySelector('.pin');
-const canScroll = (el, dir) => el && !el.classList.contains('fits') && el.scrollHeight > el.clientHeight + 30 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 4 : el.scrollTop > 4);
-const markFits = () => pages.forEach(p => { const s = p.querySelector('.pin'); if (s) { s.classList.remove('fits'); if (s.scrollHeight <= s.clientHeight + 30) { s.classList.add('fits'); s.scrollTop = 0; } } });
+const canScroll = (el, dir) => false && el && el.scrollHeight > el.clientHeight + 30 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 4 : el.scrollTop > 4);
+const markFits = () => pages.forEach(p => {
+  const s = p.querySelector('.pin'); if (!s) return;
+  const kids = [...s.children];
+  kids.forEach(k => k.style.zoom = '');
+  s.scrollTop = 0;
+  for (let n = 0; n < 3; n++) {
+    const over = s.scrollHeight - s.clientHeight;
+    if (over <= 1) break;
+    const cur = parseFloat(kids[0].style.zoom || 1);
+    const z = Math.max(.6, cur * (s.clientHeight - 4) / s.scrollHeight);
+    kids.forEach(k => k.style.zoom = z.toFixed(3));
+  }
+  s.classList.add('fits');
+});
 addEventListener('resize', markFits); addEventListener('load', markFits); setTimeout(markFits, 600);
 
 addEventListener('wheel', e => {
@@ -203,11 +216,11 @@ const PTS = [{"n": "United States", "x": 247.8, "y": 161.3}, {"n": "Canada", "x"
 const FAN = [
   'Now that’s something different from just reading negative things in the media about Pakistan.',
   'These boys seriously f*n ROCK! Stadiums heading your way, lads!',
-  'I would absolutely pay to see them. Any day of the week. Much love from the US!',
+  ['United States', 'I would absolutely pay to see them. Any day of the week. Much love from the US!'],
   'I’m a little bit surprised tbh, but in a good way! Awesome!! 🤘',
   'Tear it up. Music connects us all.',
   'Kind of sounded like Dark Angel in the beginning 🤘 Music is for ALL!!!',
-  'OH F**K YEAH!!! JUST CRANKS!!! Chicago here!!!',
+  ['United States', 'OH F**K YEAH!!! JUST CRANKS!!! Chicago here!!!'],
   'What the hell!!! That’s so f*cking good 🤘🔥',
   'This is kick-ass metal! Subscribed and passing this on. You guys keep it up!!!',
   'The song in itself is pure thrash. Mosh on, boys. Metal is universal 🤘',
@@ -231,6 +244,7 @@ const FAN = [
   'So happy to see metal creativity coming from all parts of the globe. Well done boys, keep thrashing.',
   'No disrespect to Metallica, but musically better than Lux Æterna.'
 ];
+const LOCAL = FAN.filter(f => Array.isArray(f)), POOL = FAN.filter(f => !Array.isArray(f));
 const map = $('map'), pop = $('pop'), ms = $('mapScroll');
 const W0 = 1000, H0 = 500;
 map.insertAdjacentHTML('beforeend', PTS.map((p, i) => `<button type="button" class="horn${p.n === 'Pakistan' ? ' home' : ''}" data-h="${i}" style="left:${(p.x / W0 * 100).toFixed(2)}%;top:${(p.y / H0 * 100).toFixed(2)}%;--dl:${(i * 0.37 % 2.6).toFixed(2)}s" aria-label="${esc(p.n)}">🤘</button>`).join(''));
@@ -240,7 +254,8 @@ const showFan = (i, auto) => {
   const p = PTS[i], b = horns[i];
   horns.forEach(h => h.classList.toggle('on', h === b));
   const home = p.n === 'Pakistan';
-  const q = home ? 'Metal is our survival, our freedom.' : FAN[fanIdx++ % FAN.length];
+  const own = LOCAL.filter(f => f[0] === p.n);
+  const q = home ? 'Metal is our survival, our freedom.' : own.length && (fanIdx++ % 2 === 0) ? own[fanIdx % own.length][1] : POOL[fanIdx++ % POOL.length];
   pop.innerHTML = `<small>${esc(home ? 'Karachi, Pakistan' : p.n)}</small><q>${esc(q)}</q>${home ? '<span>Tabahi, in Courrier international, 2025</span>' : ''}`;
   const mw = map.clientWidth, mh = map.clientHeight, x = p.x / W0 * mw, y = p.y / H0 * mh;
   const pw = pop.offsetWidth, ph = pop.offsetHeight;
