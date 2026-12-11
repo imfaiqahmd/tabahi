@@ -29,6 +29,8 @@ const ICON = {
   horns: '<path d="M8.5 21v-4.2L6.2 13.6V4.8a1.3 1.3 0 0 1 2.6 0v5.4"/><path d="M8.8 10.2V8.6a1.1 1.1 0 0 1 2.2 0v1.6"/><path d="M11 10V8.8a1.1 1.1 0 0 1 2.2 0V10"/><path d="M13.2 10.4V4.8a1.3 1.3 0 0 1 2.6 0v8.6l-2 3.4V21"/><path d="M8.8 12.5c1.6-.8 3.2-.8 4.4 0"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
   sound: '<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  up: '<path d="M6 15l6-6 6 6"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
   mute: '<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -60,14 +62,16 @@ const DUR = reduce ? 10 : 1050;
 root.classList.add('fp');
 
 const dock = $('dock');
-dock.innerHTML = pages.map((p, i) => `<button type="button" data-go="${i}" aria-label="${esc(p.dataset.label)}">${svg(p.dataset.icon)}</button>`).join('') +
+dock.innerHTML = `<button type="button" class="home-btn" data-go="0" aria-label="Home">${svg('home')}</button><button type="button" id="upBtn" aria-label="Previous section">${svg('up')}</button><button type="button" id="downBtn" aria-label="Next section">${svg('down')}</button>` +
   `<span class="sep" aria-hidden="true"></span><button type="button" class="snd" id="snd" aria-label="Play Run For Your Life" hidden>${svg('mute')}</button>`;
 const tip = document.createElement('div'); tip.className = 'dock-tip'; document.body.appendChild(tip);
-dock.querySelectorAll('[data-go]').forEach(b => {
+dock.querySelectorAll('button:not(.snd)').forEach(b => {
   b.addEventListener('mouseenter', () => { const r = b.getBoundingClientRect(); tip.textContent = b.getAttribute('aria-label'); tip.style.left = (r.left + r.width / 2) + 'px'; tip.classList.add('show'); });
   b.addEventListener('mouseleave', () => tip.classList.remove('show'));
 });
-const dockBtns = [...dock.querySelectorAll('[data-go]')];
+const upBtn = $('upBtn'), downBtn = $('downBtn');
+upBtn.addEventListener('click', () => { lock = false; go(cur - 1); });
+downBtn.addEventListener('click', () => { lock = false; go(cur + 1); });
 
 const render = () => {
   track.style.setProperty('--cur', cur);
@@ -77,8 +81,8 @@ const render = () => {
     p.inert = i !== cur;
     p.setAttribute('aria-hidden', i !== cur);
   });
-  dockBtns.forEach((b, i) => b.setAttribute('aria-current', i === cur));
-  const act = dockBtns[cur]; if (act) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+  upBtn.disabled = cur === 0; downBtn.disabled = cur === N - 1;
+  tip.classList.remove('show');
   const id = pages[cur].id;
   if (location.hash.slice(1) !== id) history.replaceState(null, '', cur === 0 ? location.pathname + location.search : '#' + id);
 };
@@ -178,7 +182,7 @@ const setMain = (i, play) => {
   vm.dataset.i = i;
   vm.innerHTML = play
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-    : `<span class="cap">${esc(t)}</span>`;
+    : '';
   vl.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i));
   if (play) pauseBgm();
 };
@@ -233,7 +237,7 @@ const showFan = (i, auto) => {
   horns.forEach(h => h.classList.toggle('on', h === b));
   const home = p.n === 'Pakistan';
   const q = home ? 'Metal is our survival, our freedom.' : FAN[fanIdx++ % FAN.length];
-  pop.innerHTML = `<small>${esc(home ? 'Karachi, Pakistan' : p.n)}</small><q>${esc(q)}</q><span>${home ? 'Tabahi, in Courrier international, 2025' : 'A fan, in the comments under our videos'}</span>`;
+  pop.innerHTML = `<small>${esc(home ? 'Karachi, Pakistan' : p.n)}</small><q>${esc(q)}</q>${home ? '<span>Tabahi, in Courrier international, 2025</span>' : ''}`;
   const mw = map.clientWidth, mh = map.clientHeight, x = p.x / W0 * mw, y = p.y / H0 * mh;
   const pw = pop.offsetWidth, ph = pop.offsetHeight;
   let left = x + 18, top = y - ph - 14;
@@ -282,7 +286,7 @@ const P = [
 $('plist').innerHTML = P.map(p => `<details><summary>${esc(p[0])}<span>${esc(p[1])}</span></summary><p>${esc(p[2])}${p[3] ? ` <a href="${esc(p[3])}">Read ↗</a>` : ''}</p></details>`).join('');
 
 /* ---------------- Gallery ---------------- */
-const G = [['crowd','With kids in a Karachi neighbourhood'],['truck-yellow','Horns up in front of a painted truck'],['studio','In the studio with guitar and bass'],['truck-tree','Under a tree with painted trucks'],['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00450','Daniyal with the white bass'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
+const G = [['faiq-shirt','Faiq in the Politricks shirt'],['daniyal-band','Daniyal with the white bass'],['crowd','With kids in a Karachi neighbourhood'],['truck-yellow','Horns up in front of a painted truck'],['studio','In the studio with guitar and bass'],['truck-tree','Under a tree with painted trucks'],['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
 const gal = $('gallery');
 gal.innerHTML = G.map(g => `<figure><img src="img/${g[0]}.jpg" alt="${esc(g[1])}" loading="lazy"></figure>`).join('');
 const step = d => gal.scrollBy({ left: d * Math.min(gal.clientWidth * .8, 640), behavior: reduce ? 'auto' : 'smooth' });

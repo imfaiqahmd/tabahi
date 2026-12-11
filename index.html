@@ -19,8 +19,8 @@
 <div class="track" id="track">
 
 <!-- 1 HERO -->
-<section class="page hero" id="top" data-label="Home" data-icon="home">
-  <div class="pbg hero-bg"><img src="img/dsc00612.jpg" alt="Faiq Ahmed and Daniyal Buksh Soomro looking up from a Karachi alley, arms crossed, in patched denim vests"></div>
+<section class="page hero" id="top" data-label="Home">
+  <div class="pbg hero-bg"><picture><source media="(max-width:640px)" srcset="img/hero-wide.jpg"><img src="img/dsc00612.jpg" alt="Faiq Ahmed and Daniyal Buksh Soomro looking up from a Karachi alley, arms crossed, in patched denim vests"></picture></div>
   <div class="hero-shade"></div>
   <div class="hero-in" id="heroIn">
     <p class="urdu a" lang="ur" style="--i:0">تباہی</p>
@@ -47,13 +47,35 @@
   <button class="next-cue" type="button" data-go="1" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
 
-<!-- 2 STORY -->
-<section class="page story" id="story" data-label="Story" data-icon="clock">
-  <div class="pin"><div class="wrap">
-    <div class="story-head">
-      <h2 class="title a" style="--i:0">Twenty years of thrash from <em>Karachi</em></h2>
-      <p class="lede a" style="--i:1">Founded by Faiq Ahmed. Daniyal Buksh Soomro on vocals and bass, Omair Soomro on live drums. Lyrics aimed at Pakistan’s politics and streets; a sound built on Teutonic and ’86 Bay Area thrash.</p>
+<!-- STORY -->
+<section class="page story2" id="story" data-label="Story">
+  <div class="pbg s2-bg"><img src="img/dsc00498.jpg" alt=""></div>
+  <div class="pin"><div class="wrap s2">
+    <div class="s2-left">
+      <p class="label a" style="--i:0">The story</p>
+      <h2 class="title a" style="--i:1">Thrash in a city that calls it <em>Satan’s music</em></h2>
+      <p class="lede a" style="--i:2">Tabahi means destruction in Urdu. Faiq Ahmed started the band in Karachi in 2005, in a country where metal has almost no industry behind it, and where safety concerns and tradition keep it underground. The first album came out with no label at all; both albums were recorded at ShockStudios in Karachi.</p>
+      <p class="lede a" style="--i:3">At home the reaction is mostly skepticism. Abroad, metalheads in more than 80 countries have found the band online. In 2025 a Hungarian journalist rode through Karachi with Faiq and Daniyal for 24.hu, a story Courrier international later printed in France.</p>
+      <blockquote class="s2-q a" style="--i:4">“We live in a country where even tuning guitars is viewed with suspicion.”<cite>Faiq Ahmed, to 24.hu, 2025</cite></blockquote>
     </div>
+    <div class="s2-right">
+      <h3 class="a" style="--i:3">What the songs are about</h3>
+      <ul class="themes">
+        <li class="a" style="--i:4"><b>Politricks</b><span>Corrupt politics and a democracy that only exists on paper.</span></li>
+        <li class="a" style="--i:5"><b>Run For Your Life</b><span>Surviving the streets of Karachi, shot where it happens.</span></li>
+        <li class="a" style="--i:6"><b>Kingpin</b><span>The manipulator who rules through lies and mobs.</span></li>
+        <li class="a" style="--i:7"><b>Survive or Die</b><span>Veterans and freedom fighters, and what they carry home.</span></li>
+        <li class="a" style="--i:8"><b>Obsidian</b><span>Defiance against everyone who said metal has no place here.</span></li>
+        <li class="a" style="--i:9"><b>Lal Shahbaz Qalandar</b><span>A Sufi saint’s message of love and peace, at thrash speed.</span></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- TIMELINE -->
+<section class="page story" id="timeline" data-label="Timeline">
+  <div class="pin"><div class="wrap">
+    <h2 class="title tl-title a" style="--i:0">Twenty years, seven chapters</h2>
     <ol class="tl">
       <li class="card a" style="--i:2"><img src="img/dsc00620.jpg" alt=""><div><b>2005</b><span>Faiq Ahmed starts Tabahi in Karachi</span></div></li>
       <li class="card a" style="--i:3"><img src="img/early-lineup.jpg" alt=""><div><b>2012</b><span><i>Fatwa</i>, the debut EP</span></div></li>
@@ -66,8 +88,22 @@
   </div></div>
 </section>
 
+<!-- FANS -->
+<section class="page fans" id="fans" data-label="Fans">
+  <div class="pin"><div class="wrap">
+    <div class="fans-head">
+      <h2 class="title a" style="--i:0">Heard in <em>80+</em> countries</h2>
+      <p class="lede a" style="--i:1">Tap a 🤘 to read what metalheads wrote under our videos.</p>
+    </div>
+  </div>
+  <div class="map-scroll a" style="--i:2" id="mapScroll"><div class="map" id="map">
+      <img src="img/world.svg" alt="" class="map-bg">
+      <div class="pop" id="pop" role="status" aria-live="polite"></div>
+  </div></div></div>
+</section>
+
 <!-- 3 THRASH FOR JUSTICE -->
-<section class="page rel" id="thrash-for-justice" data-label="Thrash for Justice" data-icon="disc">
+<section class="page rel" id="thrash-for-justice" data-label="Thrash for Justice">
   <div class="pbg rel-bg tfj"><img src="img/bg-tfj.jpg" alt=""></div>
   <div class="pin"><div class="wrap rel-grid">
     <div>
@@ -91,7 +127,7 @@
 </section>
 
 <!-- 4 TABAHI 2014 + FATWA -->
-<section class="page rel" id="tabahi-2014" data-label="Tabahi (2014)" data-icon="record">
+<section class="page rel" id="tabahi-2014" data-label="Tabahi (2014)">
   <div class="pbg rel-bg"><img src="img/bg-2014.jpg" alt=""></div>
   <div class="pin"><div class="wrap rel-grid">
     <div>
@@ -113,7 +149,7 @@
 </section>
 
 <!-- 5 VIDEOS -->
-<section class="page videos" id="videos" data-label="Videos" data-icon="play">
+<section class="page videos" id="videos" data-label="Videos">
   <div class="pin"><div class="wrap">
     <h2 class="title a" style="--i:0">Videos</h2>
     <div class="vwrap">
@@ -124,14 +160,14 @@
 </section>
 
 <!-- 6 NUMBERS -->
-<section class="page numbers" id="numbers" data-label="Numbers" data-icon="bars">
+<section class="page numbers" id="numbers" data-label="Numbers">
   <div class="pin"><div class="wrap">
     <h2 class="title a" style="--i:0">Numbers</h2>
     <div class="stats">
       <div class="a" style="--i:1"><b>2M+</b><span>views across all platforms</span><small>Band data, 2026</small></div>
       <div class="a" style="--i:2"><b>275k+</b><span>all-time Spotify streams</span><small>Spotify for Artists, band data</small></div>
       <div class="a" style="--i:3"><b>80+</b><span>countries listening</span><small>Streaming data, band</small></div>
-      <div class="a" style="--i:4"><b>14</b><span>press outlets in 9 countries</span><small>2014–2025</small></div>
+      <div class="a" style="--i:4"><b>10/10</b><span>review score in Japan</span><small>Marunouchi Muzik, 2023</small></div>
     </div>
     <div class="revs">
       <div class="a" style="--i:5">
@@ -148,22 +184,8 @@
   </div></div>
 </section>
 
-<!-- FANS MAP -->
-<section class="page fans" id="fans" data-label="Fans" data-icon="horns">
-  <div class="pin"><div class="wrap">
-    <div class="fans-head">
-      <h2 class="title a" style="--i:0">Heard in <em>80+</em> countries</h2>
-      <p class="lede a" style="--i:1">Tap a 🤘 to read what metalheads wrote under our videos.</p>
-    </div>
-    <div class="map-scroll a" style="--i:2" id="mapScroll"><div class="map" id="map">
-      <img src="img/world.svg" alt="" class="map-bg">
-      <div class="pop" id="pop" role="status" aria-live="polite"></div>
-    </div></div>
-  </div></div>
-</section>
-
 <!-- 7 PRESS -->
-<section class="page press" id="press" data-label="Press" data-icon="paper">
+<section class="page press" id="press" data-label="Press">
   <div class="pin"><div class="wrap">
     <div class="press-grid">
       <div>
@@ -179,28 +201,18 @@
 </section>
 
 <!-- 8 BAND -->
-<section class="page band" id="band" data-label="Band" data-icon="users">
+<section class="page band" id="band" data-label="Band">
   <div class="pin"><div class="wrap">
     <h2 class="title a" style="--i:0">Band</h2>
     <div class="members">
       <figure class="mem a" style="--i:1"><img class="top" src="img/dsc00465.jpg" alt="Faiq Ahmed with a blue Explorer-style guitar in a wired Karachi alley"><figcaption><b>Faiq Ahmed</b><span>Founder, lead guitars</span></figcaption></figure>
-      <figure class="mem a" style="--i:2"><img class="top" src="img/daniyal-studio.jpg" alt="Daniyal Buksh Soomro holding a white bass in a smoky studio"><figcaption><b>Daniyal Buksh Soomro</b><span>Vocals, bass</span></figcaption></figure>
+      <figure class="mem a" style="--i:2"><img class="dan" src="img/daniyal-band.jpg" alt="Daniyal Buksh Soomro playing a white bass in a Karachi alley"><figcaption><b>Daniyal Buksh Soomro</b><span>Vocals, bass</span></figcaption></figure>
     </div>
-    <p class="drums a" style="--i:3"><b>Omair Soomro</b> plays live drums. For fans of Kreator, Sodom, Destruction, Megadeth, Havok and Power Trip.</p>
   </div></div>
 </section>
 
-<!-- 9 GALLERY -->
-<section class="page gallery-page" id="photos" data-label="Photos" data-icon="image">
-  <div class="pin"><div class="wrap gal-head">
-    <h2 class="title a" style="--i:0">Photos</h2>
-    <div class="gal-ctrl a" style="--i:1"><button type="button" id="galPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="galNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
-  </div>
-  <div class="gallery a" style="--i:2" id="gallery" tabindex="0" aria-label="Photo gallery"></div></div>
-</section>
-
 <!-- 10 ALBUM III -->
-<section class="page three" id="album-three" data-label="Album III" data-icon="lock">
+<section class="page three" id="album-three" data-label="Album III">
   <div class="pbg three-bg"><img src="img/photo-2.jpg" alt=""></div>
   <div class="pin"><div class="wrap three-grid">
     <div>
@@ -213,21 +225,23 @@
 </section>
 
 <!-- 11 MERCH -->
-<section class="page merch" id="merch" data-label="Merch" data-icon="bag">
+<section class="page merch" id="merch" data-label="Merch">
   <div class="pin"><div class="wrap">
     <h2 class="title a" style="--i:0">Merch</h2>
-    <div class="shop">
-      <a class="item a" style="--i:1" href="https://tabahi.bandcamp.com/merch/politricks-by-tabahi-exclusive"><div class="spin3d"><div class="tee"><img class="f" src="img/shirt-black-front.webp" alt="Black Politricks shirt, front"><img class="b" src="img/shirt-black-back.webp" alt="Black Politricks shirt, back"></div><i class="floor"></i></div><b>“Politricks” shirt, black</b><span>€39.99 · edition of 25 · Bandcamp</span></a>
-      <a class="item a" style="--i:2" href="https://tabahi.bandcamp.com/merch/politricks-by-tabahi-exclusive"><div class="spin3d"><div class="tee d2"><img class="f" src="img/shirt-white-front.webp" alt="White Politricks shirt, front"><img class="b" src="img/shirt-white-back.webp" alt="White Politricks shirt, back"></div><i class="floor"></i></div><b>“Politricks” shirt, white</b><span>€39.99 · edition of 25 · Bandcamp</span></a>
-      <a class="item a" style="--i:3" href="https://cdnrecords.com/shop/tabahi-thrash-for-justice/"><div class="spin3d"><div class="cd"><img src="img/cover-tfj.jpg" alt="Thrash for Justice CD"><i class="cd-edge"></i></div><i class="floor"></i></div><b>Thrash for Justice CD</b><span>$7 CAD · CDN Records</span></a>
-      <a class="item a" style="--i:4" href="https://cdnrecords.com/shop/tabahi-thrash-for-justice-cassette/"><div class="spin3d"><div class="tape"><div class="tape-card"><img src="img/cover-tfj.jpg" alt="Thrash for Justice cassette"></div><div class="tape-shell"><i></i><i></i></div></div><i class="floor"></i></div><b>Thrash for Justice cassette</b><span>$9 CAD · CDN Records</span></a>
+    <div class="merch-grid">
+      <figure class="worn a" style="--i:1"><img src="img/faiq-shirt.jpg" alt="Faiq Ahmed wearing the white Politricks shirt in a Karachi alley"><figcaption>The “Politricks” shirt, on Faiq</figcaption></figure>
+      <div class="shop">
+      <a class="item a" style="--i:2" href="https://tabahi.bandcamp.com/merch/politricks-by-tabahi-exclusive"><div class="spin3d"><div class="tee"><img class="f" src="img/shirt-black-front.webp" alt="Black Politricks shirt, front"><img class="b" src="img/shirt-black-back.webp" alt="Black Politricks shirt, back"></div><i class="floor"></i></div><b>“Politricks” shirt, black</b><span>€39.99 · edition of 25</span></a>
+      <a class="item a" style="--i:3" href="https://tabahi.bandcamp.com/merch/politricks-by-tabahi-exclusive"><div class="spin3d"><div class="tee d2"><img class="f" src="img/shirt-white-front.webp" alt="White Politricks shirt, front"><img class="b" src="img/shirt-white-back.webp" alt="White Politricks shirt, back"></div><i class="floor"></i></div><b>“Politricks” shirt, white</b><span>€39.99 · edition of 25</span></a>
+      <a class="item a" style="--i:4" href="https://cdnrecords.com/shop/tabahi-thrash-for-justice/"><div class="spin3d"><div class="cd"><img src="img/cover-tfj.jpg" alt="Thrash for Justice CD"><i class="cd-edge"></i></div><i class="floor"></i></div><b>Thrash for Justice CD</b><span>$7 CAD · CDN Records</span></a>
+      <a class="item a" style="--i:5" href="https://cdnrecords.com/shop/tabahi-thrash-for-justice-cassette/"><div class="spin3d"><div class="tape"><div class="tf"><img src="img/tape-front.jpg" alt="Thrash for Justice cassette"></div><div class="ts"><img src="img/tape-spine.jpg" alt=""></div><div class="tb"></div></div><i class="floor"></i></div><b>Thrash for Justice cassette</b><span>$9 CAD · CDN Records</span></a>
+      </div>
     </div>
   </div></div>
 </section>
 
 <!-- 12 BOOKING -->
-<section class="page booking" id="booking" data-label="Booking" data-icon="mail">
-  <div class="pbg kmap"><img src="img/karachi-map.svg" alt=""></div>
+<section class="page booking" id="booking" data-label="Booking">
   <div class="pin"><div class="wrap book">
     <h2 class="title a" style="--i:0">Labels, booking, press</h2>
     <div class="book-row">
@@ -243,6 +257,14 @@
       <span>Karachi, Pakistan · Est. 2005</span>
     </footer>
   </div></div>
+</section>
+
+<!-- PHOTOS -->
+<section class="page gallery-page" id="photos" data-label="Photos">
+  <div class="pin"><div class="wrap gal-head">
+        <div class="gal-ctrl a" style="--i:1"><button type="button" id="galPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="galNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="gallery a" style="--i:2" id="gallery" tabindex="0" aria-label="Photo gallery"></div></div>
 </section>
 
 </div>
