@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Press kit and pitch website for a thrash metal band from Karachi, Pakistan. Visitors watch the animated band logo, read the story in chapters, play the albums and videos, check reviews and audience numbers, preview the next album, buy merch and contact the band. Gritty teal street photography with a blood red logo, like a cinematic artist site or EPK.">
 <meta name="description" content="Tabahi: thrash metal from Karachi, Pakistan. Press kit, music, videos and booking.">
 <meta property="og:title" content="Tabahi: thrash metal from Karachi">
-<meta property="og:image" content="img/photo-3.jpg">
+<meta property="og:image" content="img/dsc00612.jpg">
 <meta name="theme-color" content="#0a0909">
 <link rel="icon" href="img/logo-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,36 +18,11 @@
 </head>
 <body>
 
-<header class="top">
-  <a class="top-logo" href="#top" aria-label="Tabahi, back to top"><img src="img/logo-bone.png" alt="Tabahi"></a>
-  <div class="top-right">
-    <a class="pill red" href="#music">Listen</a>
-    <button class="pill" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  </div>
-</header>
-
-<nav class="menu" id="menu" aria-label="Sections" hidden>
-  <ol>
-    <li><a href="#story">Story <span>(Bio)</span></a></li>
-    <li><a href="#chapters">Chapters <span>(2005–now)</span></a></li>
-    <li><a href="#music">Music <span>(Listen)</span></a></li>
-    <li><a href="#videos">Videos <span>(Watch)</span></a></li>
-    <li><a href="#numbers">Numbers <span>(Reach)</span></a></li>
-    <li><a href="#band">Band <span>(Lineup)</span></a></li>
-    <li><a href="#album-three">Album III <span>(Private)</span></a></li>
-    <li><a href="#merch">Merch <span>(Shop)</span></a></li>
-    <li><a href="#booking">Booking <span>(Contact)</span></a></li>
-  </ol>
-</nav>
-
 <main>
 <section class="hero" id="top">
-  <picture class="hero-bg">
-    <source media="(max-width:700px)" srcset="img/dsc00420.jpg">
-    <img src="img/photo-3.jpg" alt="Faiq Ahmed and Daniyal Buksh Soomro in patched denim vests on an empty Karachi street">
-  </picture>
+  <div class="hero-bg" data-hero="bg"><img src="img/dsc00612.jpg" alt="Faiq Ahmed and Daniyal Buksh Soomro looking up from a Karachi alley, arms crossed, in patched denim vests"></div>
   <div class="hero-shade"></div>
-  <div class="hero-in">
+  <div class="hero-in" data-hero="fg">
     <p class="urdu" lang="ur">تباہی</p>
     <h1 class="logo-wrap">
       <span class="sr">Tabahi</span>
@@ -69,12 +44,15 @@
     <p class="hero-tag">Thrash metal from Karachi, Pakistan. <span>Est. 2005</span></p>
   </div>
   <a class="scroll-cue" href="#story">Scroll</a>
+  <a class="listen-fab" href="#music">Listen</a>
 </section>
+
+<div class="strip" aria-hidden="true"><div class="strip-in" data-x="-0.35"><span>Tabahi</span><i>✕</i><span>Thrash metal</span><i>✕</i><span>Karachi</span><i>✕</i><span>Est. 2005</span><i>✕</i><span>Thrash for Justice</span><i>✕</i><span>Tabahi</span><i>✕</i><span>Thrash metal</span><i>✕</i><span>Karachi</span><i>✕</i><span>Est. 2005</span><i>✕</i></div></div>
 
 <section class="statement" id="story">
   <div class="wrap">
     <p class="label">(Bio)</p>
-    <h2 class="huge">The only thrash band <span class="inline-photo"><img src="img/dsc00612.jpg" alt="" loading="lazy"></span> in Pakistan that sings about <em>what’s broken</em>.</h2>
+    <h2 class="huge">The only thrash band <span class="inline-photo"><img src="img/photo-3.jpg" alt="" loading="lazy"></span> in Pakistan that sings about <em>what’s broken</em>.</h2>
     <div class="cols">
       <p>Tabahi stands out as the only thrash metal band in Pakistan with its lyrical content targeting the socio-political environment. The band’s name, Tabahi, is an Urdu word meaning “destruction”, and its sound is heavily inspired by the legendary Teutonic thrash of Destruction, Sodom and Kreator, along with classic ’86 Bay Area thrash: Megadeth, Metallica, Anthrax and Exodus.</p>
       <p>Faiq Ahmed formed the band in 2005 and plays lead guitar. Daniyal Buksh Soomro is the vocalist and bassist, and Omair Soomro plays live drums. Tabahi made its footprint worldwide with the debut EP <i>Fatwa</i> in 2012, followed by the self-titled full-length <i>Tabahi</i> in 2014, the first music video, “Politricks”, in February 2022, and the second album, <i>Thrash for Justice</i>, in October 2023.</p>
@@ -91,7 +69,7 @@
         <h3>Foundations</h3>
         <p>Formed in Karachi when the city’s metal underground was barely holding on. <i>Fatwa</i> arrives in 2012. In 2014, <i>Tabahi</i> becomes Pakistan’s first thrash metal album: 13 songs recorded independently at ShockStudios, with production help from Italy and the UK.</p>
       </div>
-      <figure class="chap-img"><img src="img/early-lineup.jpg" alt="An early Tabahi lineup playing bass and guitar under red light" loading="lazy"></figure>
+      <figure class="chap-img"><img data-par="0.12" src="img/early-lineup.jpg" alt="An early Tabahi lineup playing bass and guitar under red light" loading="lazy"></figure>
     </div>
     <div class="chap">
       <div class="chap-num"><b>II</b><span>2017–2022</span></div>
@@ -99,7 +77,7 @@
         <h3>The streets</h3>
         <p>“Hona Hai” puts the poet Sabir Zafar’s Urdu words to thrash. Then come the videos: “Politricks”, “Run For Your Life”, the first Tabahi video shot on Karachi’s own streets, which went viral on Facebook twice, and “Survive or Die”.</p>
       </div>
-      <figure class="chap-img"><img src="img/dsc00498.jpg" alt="Daniyal and Faiq with bass and guitar in a Karachi alley lined with shutters" loading="lazy"></figure>
+      <figure class="chap-img"><img data-par="0.12" src="img/dsc00498.jpg" alt="Daniyal and Faiq with bass and guitar in a Karachi alley lined with shutters" loading="lazy"></figure>
     </div>
     <div class="chap">
       <div class="chap-num"><b>III</b><span>2023</span></div>
@@ -107,7 +85,7 @@
         <h3>Thrash for Justice</h3>
         <p>After nine years, the second album comes out on 6 October 2023: digitally through Rearts, and on CD and cassette through CDN Records in Canada. “Obsidian” passes 350,000 views. Reviews follow from Japan, Belgium, Greece, Australia and the US.</p>
       </div>
-      <figure class="chap-img"><img src="img/photo-1.jpg" alt="The two band members standing on a street lined with closed shops, a dog asleep between them" loading="lazy"></figure>
+      <figure class="chap-img"><img data-par="0.12" src="img/photo-1.jpg" alt="The two band members standing on a street lined with closed shops, a dog asleep between them" loading="lazy"></figure>
     </div>
     <div class="chap now">
       <div class="chap-num"><b>IV</b><span>Now</span></div>
@@ -115,7 +93,7 @@
         <h3>Album III</h3>
         <p>The third record is written and recorded. Tabahi is looking for a label to release it and is in talks about tours in the EU, the Gulf and the US. <a href="#album-three">Hear it in the private listening room.</a></p>
       </div>
-      <figure class="chap-img"><img src="img/dsc00493.jpg" alt="Faiq and Daniyal seated in front of a wall of electricity meters with guitar and bass" loading="lazy"></figure>
+      <figure class="chap-img"><img data-par="0.12" src="img/dsc00493.jpg" alt="Faiq and Daniyal seated in front of a wall of electricity meters with guitar and bass" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -123,7 +101,7 @@
 <section class="music" id="music">
   <div class="wrap">
     <p class="label">(Listen)</p>
-    <h2 class="big">Music</h2>
+    <h2 class="big" data-x="0.06">Music</h2>
 
     <article class="rel">
       <div class="rel-head">
@@ -181,20 +159,22 @@
 <section class="videos" id="videos">
   <div class="wrap">
     <p class="label">(Watch)</p>
-    <h2 class="big">Videos</h2>
+    <h2 class="big" data-x="0.06">Videos</h2>
     <div class="vgrid">
-      <div class="yt main" data-id="Sm90jbFsGrc" data-title="Politricks"><span class="cap">Politricks <i>(first music video, 2022)</i></span></div>
+      <div class="yt main" data-id="-uMUWv5BdWM" data-title="Run For Your Life"><span class="cap">Run For Your Life <i>(shot on Karachi’s streets, 2022)</i></span></div>
+      <div class="yt" data-id="Sm90jbFsGrc" data-title="Politricks"><span class="cap">Politricks <i>(first music video)</i></span></div>
       <div class="yt" data-id="qlOBKtFlohs" data-title="Obsidian"><span class="cap">Obsidian <i>(350k+ views)</i></span></div>
+      <div class="yt" data-id="J1azB9PutYM" data-title="Survive or Die"><span class="cap">Survive or Die</span></div>
       <div class="yt" data-id="YWmJhXq2wnM" data-title="Thrash for Justice, full album"><span class="cap">Thrash for Justice <i>(full album)</i></span></div>
     </div>
-    <p class="more"><a href="https://www.youtube.com/@tabahithrash">More on YouTube: Run For Your Life, Survive or Die, Hona Hai</a></p>
+    <p class="more"><a href="https://www.youtube.com/channel/UCsjYhfhiqVqUNXXaq7zhK7w">All videos on YouTube</a></p>
   </div>
 </section>
 
 <section class="numbers" id="numbers">
   <div class="wrap">
     <p class="label">(Reach)</p>
-    <h2 class="big">Numbers</h2>
+    <h2 class="big" data-x="0.06">Numbers</h2>
     <div class="stats">
       <div><b data-n="80" data-s="+">80+</b><span>countries the music has reached</span><small>All Time Metal, 2023</small></div>
       <div><b data-n="350" data-s="k+">350k+</b><span>views on “Obsidian”</span><small>Band interview, 2023</small></div>
@@ -221,10 +201,10 @@
 <section class="band" id="band">
   <div class="wrap">
     <p class="label">(Lineup)</p>
-    <h2 class="big">Band</h2>
+    <h2 class="big" data-x="0.06">Band</h2>
     <div class="members">
-      <figure class="mem"><img src="img/dsc00465.jpg" alt="Faiq Ahmed with a blue Explorer-style guitar in a wired Karachi alley" loading="lazy"><figcaption><b>Faiq Ahmed</b><span>Founder, lead guitars</span></figcaption></figure>
-      <figure class="mem"><img src="img/daniyal-solo1.jpg" alt="Daniyal Buksh Soomro lunging with a white bass against a steel shutter" loading="lazy"><figcaption><b>Daniyal Buksh Soomro</b><span>Vocals, bass</span></figcaption></figure>
+      <figure class="mem"><img data-par="0.1" src="img/dsc00465.jpg" alt="Faiq Ahmed with a blue Explorer-style guitar in a wired Karachi alley" loading="lazy"><figcaption><b>Faiq Ahmed</b><span>Founder, lead guitars</span></figcaption></figure>
+      <figure class="mem"><img data-par="0.1" src="img/daniyal-solo1.jpg" alt="Daniyal Buksh Soomro lunging with a white bass against a steel shutter" loading="lazy"><figcaption><b>Daniyal Buksh Soomro</b><span>Vocals, bass</span></figcaption></figure>
     </div>
     <p class="drums"><b>Omair Soomro</b> plays live drums. <span>Influences: Destruction, Sodom, Kreator, Megadeth, Metallica, Slayer, Anthrax, Exodus, Testament. For fans of Havok, Warbringer and Power Trip.</span></p>
   </div>
@@ -238,7 +218,7 @@
   <div class="wrap three-grid">
     <div>
       <p class="label">(Private)</p>
-      <h2 class="big">Album III</h2>
+      <h2 class="big" data-x="0.06">Album III</h2>
       <p class="lede">The follow-up to <i>Thrash for Justice</i> is finished and unreleased. This listening room is for labels, producers and booking agents. Please don’t share the audio.</p>
       <p class="small">Licensing and release enquiries: <b>tabahithrash@gmail.com</b></p>
     </div>
@@ -249,7 +229,7 @@
 <section class="merch" id="merch">
   <div class="wrap">
     <p class="label">(Shop)</p>
-    <h2 class="big">Merch</h2>
+    <h2 class="big" data-x="0.06">Merch</h2>
     <div class="shop">
       <a class="item" href="https://tabahi.bandcamp.com/merch/politricks-by-tabahi-exclusive"><img src="img/dsc00442.jpg" alt="" loading="lazy"><b>“Politricks” exclusive shirt</b><span>€39.99 · black or white · edition of 25 · Bandcamp</span></a>
       <a class="item" href="https://cdnrecords.com/shop/tabahi-thrash-for-justice-cassette/"><img src="img/dsc00620.jpg" alt="" loading="lazy"><b>Thrash for Justice, cassette</b><span>$9 CAD · CDN Records</span></a>

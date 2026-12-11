@@ -32,18 +32,6 @@ if (em && !reduce) {
   }
 }
 
-/* Top bar and menu */
-const top = document.querySelector('.top');
-const onScroll = () => top.classList.toggle('solid', scrollY > 60);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const menu = $('menu'), mb = $('menuBtn');
-const setMenu = open => {
-  menu.hidden = !open; mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu';
-  document.body.classList.toggle('menu-open', open);
-};
-mb.addEventListener('click', () => setMenu(menu.hidden));
-menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mb.focus(); } });
 
 /* YouTube: poster first, player on click */
 document.querySelectorAll('.yt').forEach(v => {
@@ -123,8 +111,39 @@ $('social').innerHTML = S.map(s => `<li><a href="${esc(s[1])}" target="_blank" r
 document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText('tabahithrash@gmail.com'); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'tabahithrash@gmail.com'; } };
 
+/* Parallax: hero layers, framed photos, drifting headings, scrolling strip */
+const hb = document.querySelector('[data-hero=bg]'), hf = document.querySelector('[data-hero=fg]');
+const par = [...document.querySelectorAll('[data-par]')], drift = [...document.querySelectorAll('[data-x]')];
+const fab = document.querySelector('.listen-fab');
+let ticking = false;
+const frame = () => {
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+  fab.classList.toggle('show', y > vh * .7);
+  if (reduce) return;
+  if (y < vh * 1.2) {
+    hb.style.transform = `translate3d(0,${y * (innerWidth < 640 ? .18 : .38)}px,0)`;
+    hf.style.transform = `translate3d(0,${y * -.16}px,0) scale(${1 - Math.min(y / vh, 1) * .08})`;
+    hf.style.opacity = Math.max(0, 1 - y / (vh * .75));
+  }
+  for (const el of par) {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) continue;
+    const off = (r.top + r.height / 2 - vh / 2) / vh;
+    el.style.transform = `translate3d(0,${off * -100 * +el.dataset.par}%,0)`;
+  }
+  for (const el of drift) {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) continue;
+    const off = r.top + r.height / 2 - vh / 2;
+    el.style.transform = `translate3d(${off * +el.dataset.x}px,0,0)`;
+  }
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+addEventListener('resize', frame); frame();
+
 /* Reveal on scroll */
-const rv = document.querySelectorAll('.statement .huge,.cols,.chap,.rel,.vgrid,.stats,.two,.members,.three-grid,.shop,.book-row');
+const rv = document.querySelectorAll('.statement .huge,.cols,.chap-body,.rel,.vgrid,.stats,.two,.three-grid,.shop,.book-row');
 if ('IntersectionObserver' in window && !reduce) {
   rv.forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
