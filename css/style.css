@@ -522,7 +522,7 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 /* fan reader (phones) */
 .fan-reader{display:none}
 @media (max-width:640px){
-  .hero-bg img{transform:scale(1.32);transform-origin:50% 88%}
+  .hero-bg img{transform:none;object-position:50% 30%}
   .map{width:1350px;margin:-2% 0 -3%}
   .horn{width:28px;height:28px;font-size:15px;line-height:28px}
   .horn::before{inset:7px}

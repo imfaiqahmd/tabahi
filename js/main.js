@@ -444,7 +444,7 @@ document.body.appendChild(nudge);
 const placeNudge = () => { const r = snd.getBoundingClientRect(); nudge.style.left = (r.left + r.width / 2) + 'px'; nudge.style.bottom = (innerHeight - r.top + 12) + 'px'; };
 const hideNudge = () => { nudge.classList.remove('show'); setTimeout(() => nudge.hidden = true, 300); };
 wantSound = false;
-setTimeout(() => { if (bgm.paused && !snd.hidden) { placeNudge(); nudge.classList.add('show'); } }, 2200);
+setTimeout(() => { if (bgm.paused && !snd.hidden) { placeNudge(); nudge.classList.add('show'); setTimeout(() => { if (!nudge.hidden) hideNudge(); }, 3000); } }, 2200);
 addEventListener('resize', placeNudge);
 nudge.addEventListener('click', () => { wantSound = true; startSong().catch(() => {}); hideNudge(); });
 snd.addEventListener('click', hideNudge);
