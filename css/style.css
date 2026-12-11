@@ -467,3 +467,43 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 /* small shirt tiles stay still: front of the shirt only */
 .mini .tee{animation:none;transform:none}
 .mini .tee .b{display:none}
+
+/* ---- riff-cut transition ---- */
+.cut{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0}
+.cut svg{position:absolute;inset:0;width:100%;height:100%}
+.cut .flash{position:absolute;inset:0;background:var(--red);opacity:0}
+.cut .crack{vector-effect:non-scaling-stroke;fill:none;stroke:var(--red);stroke-width:9;stroke-linejoin:miter;filter:drop-shadow(0 0 14px rgba(208,18,27,.9))}
+.cut .core{vector-effect:non-scaling-stroke;fill:none;stroke:#fff3ea;stroke-width:2;stroke-linejoin:miter}
+.cut .crack,.cut .core{stroke-dasharray:1;stroke-dashoffset:1}
+.cut.go{opacity:1;animation:cutfade .52s ease-out forwards}
+.cut.go .crack,.cut.go .core{animation:cutdraw .2s cubic-bezier(.7,0,.3,1) forwards}
+.cut.go .flash{animation:cutflash .32s ease-out}
+@keyframes cutdraw{to{stroke-dashoffset:0}}
+@keyframes cutflash{0%{opacity:0}25%{opacity:.16}100%{opacity:0}}
+@keyframes cutfade{0%,55%{opacity:1}100%{opacity:0}}
+.fp .track.shake{animation:jolt .28s steps(4) 1}
+@keyframes jolt{25%{translate:4px -3px}50%{translate:-5px 2px}75%{translate:3px 1px}100%{translate:0 0}}
+
+/* ---- glitch-in headings ---- */
+.title.glitch{position:relative}
+.title.glitch::before,.title.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+.title.glitch::before{color:var(--red);animation:gl1 .55s steps(1) .38s 1}
+.title.glitch::after{color:#6fe3e1;animation:gl2 .55s steps(1) .38s 1;mix-blend-mode:screen}
+.title.glitch.run{animation:glmain .55s steps(1) .38s 1}
+@keyframes glmain{0%{opacity:0}10%{opacity:1;transform:translateX(-6px) skewX(-8deg)}20%{opacity:.3}30%{opacity:1;transform:translateX(4px)}45%{transform:none;opacity:.7}60%{opacity:1}100%{opacity:1}}
+@keyframes gl1{0%{opacity:1;clip-path:inset(10% 0 70% 0);transform:translateX(-10px)}20%{clip-path:inset(55% 0 20% 0);transform:translateX(8px)}40%{clip-path:inset(30% 0 50% 0);transform:translateX(-4px)}60%{clip-path:inset(80% 0 5% 0);transform:translateX(6px)}80%{clip-path:inset(0 0 85% 0);transform:translateX(-3px)}100%{opacity:0}}
+@keyframes gl2{0%{opacity:.85;clip-path:inset(60% 0 15% 0);transform:translateX(9px)}20%{clip-path:inset(5% 0 75% 0);transform:translateX(-7px)}40%{clip-path:inset(45% 0 35% 0);transform:translateX(5px)}60%{clip-path:inset(20% 0 65% 0);transform:translateX(-6px)}80%{clip-path:inset(70% 0 10% 0);transform:translateX(3px)}100%{opacity:0}}
+
+/* ---- count-up landing ---- */
+.stats b.land{animation:land .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{transform:scale(1.14) rotate(-2deg);color:var(--red)}40%{transform:translate(-3px,1px) rotate(1.5deg)}70%{transform:translate(2px,-1px)}100%{transform:none}}
+
+/* ---- film grain ---- */
+.grain{position:fixed;inset:-50%;z-index:65;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-size:220px 220px;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(5%,-7%)}50%{transform:translate(-3%,8%)}67%{transform:translate(7%,2%)}83%{transform:translate(-8%,-4%)}100%{transform:translate(0,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cut{display:none}
+  .title.glitch::before,.title.glitch::after{display:none}
+  .grain{animation:none}
+}

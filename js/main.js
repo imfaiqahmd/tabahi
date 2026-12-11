@@ -91,8 +91,11 @@ const render = () => {
 const go = n => {
   n = Math.max(0, Math.min(N - 1, n));
   if (n === cur) return;
+  const dir = n > cur ? 1 : -1;
   cur = n; lock = true; unlockAt = performance.now() + DUR;
+  riffCut(dir);
   render();
+  onEnter(pages[cur]);
   const pin = pages[cur].querySelector('.pin'); if (pin) pin.scrollTop = 0;
   tip.classList.remove('show');
   if (typeof autoFans === 'function') autoFans();
@@ -174,6 +177,56 @@ if (!reduce && matchMedia('(pointer:fine)').matches) {
     hb.style.translate = `${x * -18}px ${y * -12}px`;
     hi.style.transform = `translate(${x * 10}px,${y * 6}px)`;
   });
+}
+
+
+/* ---------------- Riff-cut, glitch, count-up, grain ---------------- */
+const cut = document.createElement('div'); cut.className = 'cut'; cut.setAttribute('aria-hidden', 'true');
+cut.innerHTML = '<div class="flash"></div><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="crack" pathLength="1"/><path class="core" pathLength="1"/></svg>';
+document.body.appendChild(cut);
+const crackPath = dir => {
+  let s = Math.floor(Math.random() * 1e6) + 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const y0 = dir > 0 ? 180 + r() * 200 : 620 + r() * 200, y1 = dir > 0 ? 620 + r() * 200 : 180 + r() * 200;
+  let d = `M-20 ${y0.toFixed(0)}`, x = -20;
+  while (x < 1020) { x += 40 + r() * 70; const t = Math.min(1, (x + 20) / 1040); const y = y0 + (y1 - y0) * t + (r() - .5) * 120; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+  return d;
+};
+const riffCut = dir => {
+  if (reduce) return;
+  const d = crackPath(dir);
+  cut.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+  cut.classList.remove('go'); void cut.offsetWidth; cut.classList.add('go');
+  track.classList.remove('shake'); void track.offsetWidth; track.classList.add('shake');
+};
+document.querySelectorAll('.title').forEach(t => t.dataset.text = t.textContent.replace(/\s+/g, ' ').trim());
+const glitched = new WeakSet();
+const countUp = page => {
+  page.querySelectorAll('.stats b').forEach((b, i) => {
+    const raw = b.dataset.raw || (b.dataset.raw = b.textContent.trim());
+    const m = raw.match(/^([\d.]+)(.*)$/); if (!m) return;
+    const end = parseFloat(m[1]), suf = m[2], t0 = performance.now() + 420 + i * 120, dur = 1100;
+    b.classList.remove('land'); b.textContent = '0' + suf;
+    const tick = now => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = Math.round(end * e) + suf;
+      if (p < 1) requestAnimationFrame(tick); else { b.textContent = raw; void b.offsetWidth; b.classList.add('land'); }
+    };
+    requestAnimationFrame(tick);
+  });
+};
+function onEnter(page) {
+  const t = page.querySelector('.title');
+  if (t && !glitched.has(t) && !reduce) { glitched.add(t); t.classList.add('glitch', 'run'); setTimeout(() => t.classList.remove('run', 'glitch'), 1100); }
+  if (page.id === 'numbers' && !reduce) countUp(page);
+}
+{ // film grain texture, drawn once
+  const c = document.createElement('canvas'); c.width = c.height = 220;
+  const x = c.getContext('2d'), im = x.createImageData(220, 220);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255 | 0; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0);
+  const g = document.createElement('div'); g.className = 'grain'; g.setAttribute('aria-hidden', 'true');
+  g.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+  document.body.appendChild(g);
 }
 
 /* ---------------- Videos ---------------- */
