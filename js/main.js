@@ -340,7 +340,7 @@ const bgm = $('bgm'), snd = $('snd'), gate = $('gate');
 let wantSound = true;
 function pauseBgm() { if (bgm && !bgm.paused) { bgm.pause(); wantSound = false; setSnd(); } }
 const setSnd = () => { const on = !bgm.paused; snd.classList.toggle('on', on); snd.innerHTML = svg(on ? 'sound' : 'mute'); snd.setAttribute('aria-label', on ? 'Pause Run For Your Life' : 'Play Run For Your Life'); };
-snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .6; setSnd();
+snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .5; setSnd();
 bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
 bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
 snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; bgm.play().then(setSnd).catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
