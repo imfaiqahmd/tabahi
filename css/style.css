@@ -548,3 +548,17 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .favs dd{font-size:11.5px}
   .mem b{font-size:22px}
 }
+/* "Thrash it up" prompt above the sound button */
+.nudge{position:fixed;z-index:62;transform:translate(-50%,10px);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--red);color:#fff;font:800 17px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(208,18,27,.45);transition:opacity .35s,transform .35s}
+.nudge::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--red)}
+.nudge.show{opacity:1;pointer-events:auto;transform:translate(-50%,0);animation:nudgebob 1.6s ease-in-out .4s infinite}
+.nudge:hover{background:#e3151f}
+@keyframes nudgebob{50%{transform:translate(-50%,-6px)}}
+.nudge.show ~ .dock .snd,.dock .snd.ping{animation:sndping 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nudge.show{animation:none}}
+@media (max-width:640px){
+  .nudge{transform:translate(-78%,10px)}
+  .nudge.show{transform:translate(-78%,0);animation-name:nudgebobm}
+  .nudge::after{left:78%}
+}
+@keyframes nudgebobm{50%{transform:translate(-78%,-6px)}}

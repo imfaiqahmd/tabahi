@@ -432,13 +432,18 @@ bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
 bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
 const startSong = () => { lower(); if (actx && actx.state === 'suspended') actx.resume().catch(() => {}); if (!wantSound || !bgm.paused) return Promise.resolve(); return bgm.play().then(setSnd); };
 snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; startSong().catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
-const unlockEvents = ['pointerdown', 'keydown', 'touchend'];
-const onFirst = e => {
-  if (e.target.closest && e.target.closest('#snd')) return;
-  unlockEvents.forEach(t => removeEventListener(t, onFirst, true));
-  startSong().catch(() => {});
-};
-lower(); bgm.play().then(() => { setSnd(); }).catch(() => { unlockEvents.forEach(t => addEventListener(t, onFirst, true)); });
+/* "Thrash it up" prompt: the song only plays when the visitor asks for it */
+const nudge = document.createElement('button');
+nudge.type = 'button'; nudge.className = 'nudge'; nudge.innerHTML = 'Thrash it up <span aria-hidden="true">🤘</span>';
+nudge.setAttribute('aria-label', 'Play Run For Your Life');
+document.body.appendChild(nudge);
+const placeNudge = () => { const r = snd.getBoundingClientRect(); nudge.style.left = (r.left + r.width / 2) + 'px'; nudge.style.bottom = (innerHeight - r.top + 12) + 'px'; };
+const hideNudge = () => { nudge.classList.remove('show'); setTimeout(() => nudge.hidden = true, 300); };
+wantSound = false;
+setTimeout(() => { if (bgm.paused && !snd.hidden) { placeNudge(); nudge.classList.add('show'); } }, 2200);
+addEventListener('resize', placeNudge);
+nudge.addEventListener('click', () => { wantSound = true; startSong().catch(() => {}); hideNudge(); });
+snd.addEventListener('click', hideNudge);
 
 /* Social links */
 const S = [['Spotify','https://open.spotify.com/artist/0qx95WVvWqed2z34wQYYgc'],['Bandcamp','https://tabahi.bandcamp.com'],['Apple Music','https://music.apple.com/us/artist/tabahi/1552967491'],['YouTube','https://www.youtube.com/channel/UCsjYhfhiqVqUNXXaq7zhK7w'],['Instagram','https://www.instagram.com/tabahithrash/'],['Facebook','https://www.facebook.com/tabahithrash'],['Deezer','https://www.deezer.com/en/artist/122967222'],['X / Twitter','https://twitter.com/tabahithrash']];
