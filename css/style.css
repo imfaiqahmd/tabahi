@@ -81,6 +81,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
 .card.now{grid-column:span 2}
 .card img.top{object-position:50% 10%}
+.card img.mid{object-position:50% 30%}
 .card{position:relative;border-radius:22px;overflow:hidden;height:clamp(150px,22vh,230px);background:#151313;border:1px solid var(--line)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,9,0) 25%,rgba(10,9,9,.92))}
@@ -222,6 +223,8 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .dock .tip{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:auto;padding:6px 10px;border-radius:8px;background:#0a0909;color:var(--ink);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .dock .sep{flex:none;width:1px;height:24px;background:rgba(236,230,218,.16);margin:0 4px}
 .dock .snd[hidden]{display:none}
+.dock .sep{display:none}
+.dock.has-snd .sep{display:block}
 .dock .snd.on{color:var(--ink)}
 .dock .snd.on svg{animation:pulse 1.4s ease-in-out infinite}
 .dock-tip{position:fixed;z-index:61;bottom:calc(72px + env(safe-area-inset-bottom,0px));left:0;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#0a0909;color:var(--ink);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -280,7 +283,7 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .tee .b{transform:rotateY(180deg)}
 .item:hover .tee,.item:focus-visible .tee{animation-play-state:paused}
 .floor{position:absolute;left:22%;right:22%;bottom:6%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);animation:floor 9s linear infinite}
-.cd{position:relative;height:70%;width:auto;aspect-ratio:1;transform-style:preserve-3d;animation:rock 6s ease-in-out infinite alternate;box-shadow:20px 24px 30px rgba(0,0,0,.55)}
+.cd{position:relative;width:70%;height:auto;aspect-ratio:1;transform-style:preserve-3d;animation:rock 6s ease-in-out infinite alternate;box-shadow:20px 24px 30px rgba(0,0,0,.55)}
 .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px}
 .cd::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(120deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0));border:1px solid rgba(255,255,255,.25)}
 .cd-edge{position:absolute;top:0;bottom:0;left:0;width:14px;background:linear-gradient(90deg,#222,#3a3a3a);transform-origin:left;transform:rotateY(90deg)}
@@ -311,9 +314,15 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .worn{margin:0;position:relative;border-radius:22px;overflow:hidden;min-height:0}
 .worn img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .worn figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px;color:#ddd6ca}
-.merch .shop{grid-template-columns:repeat(2,minmax(0,1fr))}
-.merch .spin3d{height:min(27vh,280px)}
-.tape{position:relative;width:auto;height:84%;aspect-ratio:.64;transform-style:preserve-3d;animation:tapespin 10s linear infinite}
+.merch .spin3d,.ph{height:min(56vh,540px)}
+.ph{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;background:#121010}
+.ph>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.item:hover .ph>img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,9,9,.55))}
+.mini{position:absolute;right:12px;bottom:12px;z-index:1;width:30%;aspect-ratio:.83;perspective:600px;border-radius:16px;background:rgba(14,12,12,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(236,230,218,.14);display:grid;place-items:center}
+.mini .tee{width:84%;height:84%}
+.mini .tee img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.tape{position:relative;width:auto;height:62%;aspect-ratio:.64;transform-style:preserve-3d;animation:tapespin 10s linear infinite}
 .tape>div{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .tf{inset:0;transform:translateZ(14px);border-radius:3px;overflow:hidden}
 .tf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,0) 40%,rgba(255,255,255,.06) 75%,rgba(255,255,255,0))}
@@ -328,8 +337,6 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 
 @media (max-width:900px){
   .s2{grid-template-columns:1fr}
-  .merch-grid{grid-template-columns:1fr}
-  .worn{height:34vh}
   .press-grid{grid-template-columns:1fr}
   .press .plist{grid-template-columns:1fr}
   .clip img{height:26vh}
@@ -386,7 +393,8 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .themes b{font-size:18px}
   .themes span{font-size:12.5px}
   .s2 .lede{font-size:14px}
-  .merch .spin3d{height:22vh}
+  .merch .spin3d,.ph{height:24vh}
+  .mini{width:38%;right:8px;bottom:8px;border-radius:12px}
   .gallery-page .gallery figure{height:64vh}
   .map-scroll{padding-inline:12px}
   .horn{width:20px;height:20px;font-size:11px;line-height:20px}

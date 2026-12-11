@@ -334,7 +334,7 @@ function pauseBgm() { if (bgm && !bgm.paused) { bgm.pause(); wantSound = false; 
 const setSnd = () => { const on = !bgm.paused; snd.classList.toggle('on', on); snd.innerHTML = svg(on ? 'sound' : 'mute'); snd.setAttribute('aria-label', on ? 'Pause Run For Your Life' : 'Play Run For Your Life'); };
 fetch(bgm.getAttribute('src'), { method: 'HEAD' }).then(r => {
   if (!r.ok) return;
-  snd.hidden = false; bgm.volume = .55;
+  snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .55;
   const first = e => {
     if (e.target.closest && e.target.closest('#snd')) return;
     removeEventListener('pointerdown', first); removeEventListener('keydown', first);
