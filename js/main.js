@@ -99,8 +99,12 @@ const go = n => {
   const pin = pages[cur].querySelector('.pin'); if (pin) pin.scrollTop = 0;
   tip.classList.remove('show');
   if (typeof autoFans === 'function') autoFans();
+  wake();
 };
 const scroller = () => pages[cur].querySelector('.pin');
+/* load embeds only for the current and neighbouring sections */
+function wake() { for (let i = Math.max(0, cur - 1); i <= Math.min(N - 1, cur + 1); i++) pages[i].querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); }); }
+setTimeout(wake, 0);
 const canScroll = (el, dir) => false && el && el.scrollHeight > el.clientHeight + 30 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 4 : el.scrollTop > 4);
 const markFits = () => pages.forEach(p => {
   const s = p.querySelector('.pin'); if (!s) return;
@@ -372,7 +376,7 @@ $('morePress').addEventListener('click', e => { $('plist').classList.add('all');
 /* ---------------- Gallery ---------------- */
 const G = [['faiq-shirt','Faiq in the Politricks shirt'],['daniyal-band','Daniyal with the white bass'],['crowd','With kids in a Karachi neighbourhood'],['truck-yellow','Horns up in front of a painted truck'],['studio','In the studio with guitar and bass'],['truck-tree','Under a tree with painted trucks'],['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
 const gal = $('gallery');
-gal.innerHTML = G.map(g => `<figure><img src="img/${g[0]}.jpg" alt="${esc(g[1])}" loading="lazy"></figure>`).join('');
+gal.innerHTML = G.map(g => `<figure><img src="img/${g[0]}.webp" alt="${esc(g[1])}" loading="lazy"></figure>`).join('');
 const step = d => gal.scrollBy({ left: d * Math.min(gal.clientWidth * .8, 640), behavior: reduce ? 'auto' : 'smooth' });
 $('galPrev').onclick = () => step(-1); $('galNext').onclick = () => step(1);
 gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.stopPropagation(); step(1); } if (e.key === 'ArrowLeft') { e.stopPropagation(); step(-1); } });
