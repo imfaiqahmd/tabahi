@@ -88,7 +88,7 @@ gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (
 /* Album III player */
 const pl = $('player');
 if (!ALBUM3.length) {
-  pl.innerHTML = `<div class="locked"><b>Preview tracks coming online</b>The listening links are being added. To hear the album now, email <b>tabahithrash@gmail.com</b> and the band will send a private stream.<ol><li>Unreleased, mixed and mastered</li><li>Recorded at ShockStudios, Karachi</li></ol></div>`;
+  pl.innerHTML = `<div class="locked"><span class="t">Preview tracks coming online</span>The listening links are being added. To hear the album now, email <b>tabahithrash@gmail.com</b> and the band will send a private stream.<ol><li>Unreleased, mixed and mastered</li><li>Recorded at ShockStudios, Karachi</li></ol></div>`;
 } else {
   const hasAudio = ALBUM3.some(a => a.src);
   pl.innerHTML = `<ol class="tracks">${ALBUM3.map((a, i) => `<li${a.drive ? ' class="drive"' : ''}><button type="button" data-i="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(a.t)}</span><span class="d">${esc(a.d || '')}</span></button></li>`).join('')}</ol>` +
