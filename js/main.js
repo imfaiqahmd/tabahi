@@ -26,6 +26,7 @@ const ICON = {
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
   bag: '<path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  horns: '<path d="M8.5 21v-4.2L6.2 13.6V4.8a1.3 1.3 0 0 1 2.6 0v5.4"/><path d="M8.8 10.2V8.6a1.1 1.1 0 0 1 2.2 0v1.6"/><path d="M11 10V8.8a1.1 1.1 0 0 1 2.2 0V10"/><path d="M13.2 10.4V4.8a1.3 1.3 0 0 1 2.6 0v8.6l-2 3.4V21"/><path d="M8.8 12.5c1.6-.8 3.2-.8 4.4 0"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
   sound: '<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   mute: '<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'
@@ -88,12 +89,13 @@ const go = n => {
   render();
   const pin = pages[cur].querySelector('.pin'); if (pin) pin.scrollTop = 0;
   tip.classList.remove('show');
+  if (typeof autoFans === 'function') autoFans();
 };
 const scroller = () => pages[cur].querySelector('.pin');
 const canScroll = (el, dir) => el && el.scrollHeight > el.clientHeight + 2 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2);
 
 addEventListener('wheel', e => {
-  if (e.target.closest('.gallery') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (e.target.closest('.gallery,.map-scroll') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const dir = Math.sign(e.deltaY); if (!dir) return;
   if (!lock && canScroll(scroller(), dir)) return;
   e.preventDefault();
@@ -162,11 +164,17 @@ const V = [
   ['YWmJhXq2wnM', 'Thrash for Justice', 'Full album stream']
 ];
 const vm = $('vmain'), vl = $('vlist');
-const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const thumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const big = (id, el) => {
+  const im = new Image();
+  im.onload = () => { if (im.naturalWidth > 200) el.style.backgroundImage = `url(${im.src})`; else el.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/sddefault.jpg)`; };
+  im.onerror = () => { el.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/sddefault.jpg)`; };
+  im.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+};
 const setMain = (i, play) => {
   const [id, t] = V[i];
   vm.classList.toggle('on', !!play);
-  vm.style.backgroundImage = `url(${thumb(id)})`;
+  vm.style.backgroundImage = `url(${thumb(id)})`; big(id, vm);
   vm.dataset.i = i;
   vm.innerHTML = play
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
@@ -181,8 +189,83 @@ vm.addEventListener('click', () => { if (!vm.classList.contains('on')) setMain(+
 vm.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !vm.classList.contains('on')) { e.preventDefault(); e.stopPropagation(); setMain(+vm.dataset.i, true); } });
 setMain(0, false);
 
+
+/* ---------------- Fans map ---------------- */
+const PTS = [{"n": "United States", "x": 247.8, "y": 161.3}, {"n": "Canada", "x": 265.8, "y": 108}, {"n": "Mexico", "x": 223.9, "y": 210}, {"n": "Brazil", "x": 352.9, "y": 321.4}, {"n": "Argentina", "x": 330.4, "y": 398.5}, {"n": "Chile", "x": 313, "y": 393.5}, {"n": "Colombia", "x": 297.1, "y": 274.5}, {"n": "Peru", "x": 294.1, "y": 316.3}, {"n": "Venezuela", "x": 316.6, "y": 264.2}, {"n": "Ecuador", "x": 282.3, "y": 291.7}, {"n": "Uruguay", "x": 352.4, "y": 392.8}, {"n": "Bolivia", "x": 322.6, "y": 340.7}, {"n": "Costa Rica", "x": 267.2, "y": 255}, {"n": "Guatemala", "x": 251.9, "y": 236.6}, {"n": "Panama", "x": 278.2, "y": 259.7}, {"n": "Puerto Rico", "x": 318.2, "y": 228.4}, {"n": "Dominican Republic", "x": 307.4, "y": 226.3}, {"n": "United Kingdom", "x": 494.3, "y": 114.6}, {"n": "Ireland", "x": 480.6, "y": 116.6}, {"n": "Germany", "x": 525, "y": 123.2}, {"n": "France", "x": 505.7, "y": 137.4}, {"n": "Netherlands", "x": 512.7, "y": 119.6}, {"n": "Belgium", "x": 511.3, "y": 124.4}, {"n": "Luxembourg", "x": 514.8, "y": 127.1}, {"n": "Switzerland", "x": 520.3, "y": 136.4}, {"n": "Austria", "x": 534.8, "y": 133.9}, {"n": "Italy", "x": 531, "y": 146.9}, {"n": "Spain", "x": 490.9, "y": 156.9}, {"n": "Portugal", "x": 479.5, "y": 159.2}, {"n": "Denmark", "x": 521.9, "y": 107.3}, {"n": "Norway", "x": 520.3, "y": 93.2}, {"n": "Sweden", "x": 536.3, "y": 89.1}, {"n": "Finland", "x": 557.6, "y": 83.8}, {"n": "Iceland", "x": 459.4, "y": 81.7}, {"n": "Poland", "x": 546.7, "y": 119.9}, {"n": "Czechia", "x": 537.3, "y": 127.2}, {"n": "Slovakia", "x": 547.7, "y": 130.4}, {"n": "Hungary", "x": 547.9, "y": 135.3}, {"n": "Slovenia", "x": 536.8, "y": 138.6}, {"n": "Croatia", "x": 539.9, "y": 140.5}, {"n": "Serbia", "x": 552.3, "y": 144.6}, {"n": "Bosnia and Herzegovina", "x": 544.7, "y": 144.7}, {"n": "Montenegro", "x": 548.7, "y": 149.1}, {"n": "North Macedonia", "x": 555.2, "y": 153}, {"n": "Albania", "x": 551.1, "y": 154.4}, {"n": "Greece", "x": 558, "y": 159.8}, {"n": "Bulgaria", "x": 563.8, "y": 149.2}, {"n": "Romania", "x": 562.2, "y": 139.4}, {"n": "Moldova", "x": 570.4, "y": 135.2}, {"n": "Ukraine", "x": 576.6, "y": 128.9}, {"n": "Belarus", "x": 566.7, "y": 115.5}, {"n": "Lithuania", "x": 556.2, "y": 110.1}, {"n": "Latvia", "x": 558, "y": 105.4}, {"n": "Estonia", "x": 559.4, "y": 100}, {"n": "Russia", "x": 615.4, "y": 102}, {"n": "Georgia", "x": 610.4, "y": 151.1}, {"n": "Armenia", "x": 615, "y": 157.1}, {"n": "Turkey", "x": 591.1, "y": 161.1}, {"n": "Cyprus", "x": 586.3, "y": 174.4}, {"n": "Israel", "x": 592.6, "y": 185.5}, {"n": "Lebanon", "x": 594.2, "y": 177.7}, {"n": "Jordan", "x": 597.4, "y": 186.3}, {"n": "Egypt", "x": 580.3, "y": 201.8}, {"n": "Morocco", "x": 476.8, "y": 191.1}, {"n": "Tunisia", "x": 525.1, "y": 177.1}, {"n": "Algeria", "x": 507, "y": 196.6}, {"n": "Saudi Arabia", "x": 620.7, "y": 209.5}, {"n": "United Arab Emirates", "x": 646.8, "y": 210.1}, {"n": "Qatar", "x": 637.9, "y": 205.5}, {"n": "Bahrain", "x": 635.9, "y": 203.2}, {"n": "Kuwait", "x": 626.7, "y": 192.6}, {"n": "Oman", "x": 652.6, "y": 220.9}, {"n": "Iran", "x": 643.6, "y": 182.2}, {"n": "Iraq", "x": 615.3, "y": 180.6}, {"n": "Pakistan", "x": 684, "y": 190.7}, {"n": "India", "x": 715.5, "y": 213.6}, {"n": "Bangladesh", "x": 743.9, "y": 210.1}, {"n": "Sri Lanka", "x": 723.6, "y": 262.6}, {"n": "Nepal", "x": 724.4, "y": 196}, {"n": "Kazakhstan", "x": 665, "y": 132.6}, {"n": "Uzbekistan", "x": 660.9, "y": 152.4}, {"n": "Indonesia", "x": 804.9, "y": 309.6}, {"n": "Malaysia", "x": 783.1, "y": 274.2}, {"n": "Singapore", "x": 788.4, "y": 282.7}, {"n": "Philippines", "x": 833.3, "y": 235.8}, {"n": "Thailand", "x": 777.6, "y": 238.5}, {"n": "Vietnam", "x": 790.9, "y": 235.6}, {"n": "Japan", "x": 858.3, "y": 168.9}, {"n": "South Korea", "x": 832.5, "y": 169.5}, {"n": "Taiwan", "x": 827.1, "y": 210.6}, {"n": "China", "x": 768.4, "y": 168.5}, {"n": "Australia", "x": 861.3, "y": 369.7}, {"n": "New Zealand", "x": 943.9, "y": 419.3}, {"n": "South Africa", "x": 567.2, "y": 380.5}, {"n": "Kenya", "x": 605, "y": 285.1}, {"n": "Nigeria", "x": 522.3, "y": 256.2}, {"n": "Malta", "x": 537.6, "y": 171.3}];
+const FAN = [
+  'Now that’s something different from just reading negative things in the media about Pakistan.',
+  'These boys seriously f*n ROCK! Stadiums heading your way, lads!',
+  'I would absolutely pay to see them. Any day of the week. Much love from the US!',
+  'I’m a little bit surprised tbh, but in a good way! Awesome!! 🤘',
+  'Tear it up. Music connects us all.',
+  'Kind of sounded like Dark Angel in the beginning 🤘 Music is for ALL!!!',
+  'OH F**K YEAH!!! JUST CRANKS!!! Chicago here!!!',
+  'What the hell!!! That’s so f*cking good 🤘🔥',
+  'This is kick-ass metal! Subscribed and passing this on. You guys keep it up!!!',
+  'The song in itself is pure thrash. Mosh on, boys. Metal is universal 🤘',
+  'The next big thing.',
+  'While Metallica continues to rot, in Pakistan boys are doing business… Tabahi!!!',
+  'Metal has no skin color nor country. Amazed of them being a part of the metal community ❤️',
+  'Hell yeah!!! This is some of the best thrash I’ve heard in a long time! And from Pakistan too?!',
+  'Horns up! Pakistani old school thrash metal sound, hell yeah!',
+  'Not even gonna lie, this is sick. These guys have that old 80s thrash sound and I’m loving it.',
+  'This is an epic moment. The first time I like music from Pakistan 🤘',
+  'Kreator, Pakistani version.',
+  'They are pathfinders to their country 🤘',
+  'This is dope. New tunes with compliments from 80’s thrash.',
+  'Better than new Metallica, that’s fo sho.',
+  'Kudos to our Pakistani metal brothers 🤘🤘🤘',
+  'Metal has no borders, no passport needed to thrash it up.',
+  'Pakistan could do with some home made metal heroes!',
+  'Proper thrash. Finally bands from underrepresented countries getting the love and recognition they deserve.',
+  'OMG this is killer!!! Metal has no boundaries.',
+  'Wow, that’s awesome. I know what I’m gonna listen to in the truck today!!!',
+  'So happy to see metal creativity coming from all parts of the globe. Well done boys, keep thrashing.',
+  'No disrespect to Metallica, but musically better than Lux Æterna.'
+];
+const map = $('map'), pop = $('pop'), ms = $('mapScroll');
+const W0 = 1000, H0 = 500;
+map.insertAdjacentHTML('beforeend', PTS.map((p, i) => `<button type="button" class="horn${p.n === 'Pakistan' ? ' home' : ''}" data-h="${i}" style="left:${(p.x / W0 * 100).toFixed(2)}%;top:${(p.y / H0 * 100).toFixed(2)}%;--dl:${(i * 0.37 % 2.6).toFixed(2)}s" aria-label="${esc(p.n)}">🤘</button>`).join(''));
+const horns = [...map.querySelectorAll('.horn')];
+let fanIdx = 0, fanTimer, popHide;
+const showFan = (i, auto) => {
+  const p = PTS[i], b = horns[i];
+  horns.forEach(h => h.classList.toggle('on', h === b));
+  const home = p.n === 'Pakistan';
+  const q = home ? 'Metal is our survival, our freedom.' : FAN[fanIdx++ % FAN.length];
+  pop.innerHTML = `<small>${esc(home ? 'Karachi, Pakistan' : p.n)}</small><q>${esc(q)}</q><span>${home ? 'Tabahi, in Courrier international, 2025' : 'A fan, in the comments under our videos'}</span>`;
+  const mw = map.clientWidth, mh = map.clientHeight, x = p.x / W0 * mw, y = p.y / H0 * mh;
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = x + 18, top = y - ph - 14;
+  if (left + pw > mw) left = x - pw - 18;
+  if (left < 0) left = Math.max(0, Math.min(mw - pw, x - pw / 2));
+  if (top < 0) top = y + 18;
+  if (innerWidth < 640) { left = x - pw / 2; ms.scrollTo({ left: x - ms.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  pop.classList.add('show');
+  clearTimeout(popHide); if (auto) popHide = setTimeout(() => pop.classList.remove('show'), 3600);
+};
+map.addEventListener('click', e => {
+  const b = e.target.closest('.horn');
+  if (b) { clearInterval(fanTimer); fanTimer = null; showFan(+b.dataset.h, false); }
+  else { pop.classList.remove('show'); horns.forEach(h => h.classList.remove('on')); }
+});
+const fanPage = pages.findIndex(p => p.id === 'fans');
+const centerMap = () => { if (ms.scrollWidth > ms.clientWidth) ms.scrollLeft = (680 / 1000) * map.clientWidth - ms.clientWidth / 2; };
+const autoFans = () => {
+  centerMap();
+  clearInterval(fanTimer); fanTimer = null;
+  if (cur !== fanPage || reduce) return;
+  let k = 0; const order = [...horns.keys()].sort((a, b) => ((a * 7919) % 97) - ((b * 7919) % 97));
+  setTimeout(() => { if (cur === fanPage) showFan(order[k++ % order.length], true); }, 1400);
+  fanTimer = setInterval(() => { if (cur === fanPage) showFan(order[k++ % order.length], true); }, 4200);
+};
+autoFans();
+
 /* ---------------- Press ---------------- */
 const P = [
+  ['24.hu', 'Hungary, 2025', 'Feature: “People here think it’s Satan’s music”, a ride through Karachi with the only Pakistani thrash band.', 'https://24.hu/kultura/2025/05/01/pakisztan-egyetlen-thrash-metal-zenekara-riport-tabahi-karacsi-iszlam/'],
+  ['Courrier international', 'France, 2025', '“Le metal est notre survie, notre liberté”: the 24.hu story, republished in print (no. 1807).', ''],
   ['Marunouchi Muzik Magazine', 'Japan, 2023', 'Album review (10/10) and interview with Faiq Ahmed.', 'https://sin23ou.heavy.jp/?p=20115'],
   ['Sputnikmusic', 'US, 2025', 'User review, 4.0: old-school thrash with modern, organic production.', 'https://www.sputnikmusic.com/review/89435/Tabahi-Thrash-for-Justice'],
   ['Metal Archives', 'Worldwide, 2025', 'User review, 80%.', 'https://www.metal-archives.com/albums/Tabahi/Thrash_for_Justice/1166355'],
@@ -196,10 +279,10 @@ const P = [
   ['The Metal Bulletin', 'US, 2014', 'Interview and free album.', 'https://metalbulletin.blogspot.com/2014/04/interview-and-free-album-by-thrashers.html'],
   ['The News on Sunday, Instep', 'Pakistan, 2014', '“Metal Messiahs”: Pakistan’s first thrash metal album.', 'https://www.thenews.com.pk/tns/detail/556116-metal-messiahs']
 ];
-$('plist').innerHTML = P.map(p => `<details><summary>${esc(p[0])}<span>${esc(p[1])}</span></summary><p>${esc(p[2])} <a href="${esc(p[3])}">Read ↗</a></p></details>`).join('');
+$('plist').innerHTML = P.map(p => `<details><summary>${esc(p[0])}<span>${esc(p[1])}</span></summary><p>${esc(p[2])}${p[3] ? ` <a href="${esc(p[3])}">Read ↗</a>` : ''}</p></details>`).join('');
 
 /* ---------------- Gallery ---------------- */
-const G = [['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00450','Daniyal with the white bass'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
+const G = [['crowd','With kids in a Karachi neighbourhood'],['truck-yellow','Horns up in front of a painted truck'],['studio','In the studio with guitar and bass'],['truck-tree','Under a tree with painted trucks'],['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00450','Daniyal with the white bass'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
 const gal = $('gallery');
 gal.innerHTML = G.map(g => `<figure><img src="img/${g[0]}.jpg" alt="${esc(g[1])}" loading="lazy"></figure>`).join('');
 const step = d => gal.scrollBy({ left: d * Math.min(gal.clientWidth * .8, 640), behavior: reduce ? 'auto' : 'smooth' });

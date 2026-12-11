@@ -49,7 +49,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
 /* hero */
 .hero{display:grid;place-items:end center}
-.hero-bg img{object-position:50% 34%;transform:scale(1.05);animation:breathe 22s ease-in-out infinite alternate}
+.hero-bg{inset:0 0 -14% 0}
+.hero-bg img{object-position:50% 0%;transform-origin:50% 0;transform:scale(1.04);animation:breathe 22s ease-in-out infinite alternate}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,9,.35),rgba(10,9,9,0) 30%,rgba(10,9,9,.25) 55%,rgba(10,9,9,.96))}
 .hero-in{width:min(520px,82vw);text-align:center;padding-bottom:calc(118px + env(safe-area-inset-bottom,0px));transition:transform .4s ease-out}
 .logo-wrap{margin:0}
@@ -77,11 +78,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .story-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,64px);align-items:end;margin-bottom:clamp(18px,3.4vh,40px)}
 .story-head .title,.story-head .lede{margin:0}
 .story .title{font-size:clamp(46px,6vw,96px)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.card.now{grid-column:span 2}
+.card img.top{object-position:50% 10%}
 .card{position:relative;border-radius:22px;overflow:hidden;height:clamp(150px,22vh,230px);background:#151313;border:1px solid var(--line)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,9,0) 25%,rgba(10,9,9,.92))}
-.card div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 18px}
+.card>div:last-child{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 18px}
 .card b{display:block;font:900 clamp(38px,4vw,58px)/.9 var(--disp);color:var(--ink)}
 .card span{display:block;font-size:14px;line-height:1.35;color:#ddd6ca;margin-top:6px;max-width:30ch}
 .card.now b{color:var(--red)}
@@ -93,6 +96,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .rel{background:linear-gradient(90deg,var(--bg) 35%,rgba(10,9,9,.7))}
 .rel-bg{opacity:.16}
 .rel-bg img{filter:grayscale(1)}
+.rel-bg.tfj{opacity:.22}
+.rel-bg.tfj img{filter:none}
 .rel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;background:rgba(236,230,218,.06);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;transition:background .25s,border-color .25s}
@@ -145,6 +150,7 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mem{margin:0;position:relative;border-radius:22px;overflow:hidden;height:min(58vh,560px)}
 .mem img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.mem img.top{object-position:50% 6%}
 .mem:hover img{transform:scale(1.05)}
 .mem figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .mem b{display:block;font:900 clamp(30px,3.4vw,50px)/.95 var(--disp);text-transform:uppercase}
@@ -185,10 +191,8 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .bar span{font-size:14px;color:var(--mute);white-space:nowrap}
 
 /* merch */
-.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .item{text-decoration:none;display:flex;flex-direction:column;gap:4px}
-.item img{height:min(46vh,440px);width:100%;object-fit:cover;border-radius:22px;margin-bottom:10px;transition:transform .5s,filter .3s}
-.item:hover img{filter:saturate(1.25);transform:translateY(-4px)}
 .item b{font:800 24px/1.05 var(--disp);text-transform:uppercase}
 .item span{color:var(--mute);font-size:14px}
 
@@ -204,7 +208,7 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .social a:hover{background:#0a0909;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(24px,5vh,56px);padding-top:20px;border-top:1.5px solid rgba(10,9,9,.3);font-size:14px}
 .foot-logo{height:54px;width:auto;margin-right:auto}
-.shock{height:18px;width:auto;filter:invert(1)}
+.shock{height:.8em;width:auto;filter:invert(1);vertical-align:baseline}
 
 /* dock */
 .dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(236,230,218,.12);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -222,7 +226,82 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .dock-tip.show{opacity:1}
 @keyframes pulse{50%{opacity:.45}}
 
+/* 2014 album mockup in the timeline */
+.card.album{background:radial-gradient(70% 90% at 35% 30%,#3a3634,#0d0c0c 70%)}
+.card.album::after{background:linear-gradient(180deg,rgba(10,9,9,0) 45%,rgba(10,9,9,.9))}
+.stage{position:absolute;inset:0;perspective:700px}
+.case{position:absolute;right:8%;top:9%;width:auto;height:74%;aspect-ratio:1;transform-style:preserve-3d;transform:rotateY(-26deg) rotateX(8deg) rotateZ(-3deg);animation:sway 7s ease-in-out infinite alternate;box-shadow:24px 28px 30px rgba(0,0,0,.6);z-index:1}
+.card.album:hover img{transform:none}
+.card .case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px;transform:none}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(255,255,255,.06) 70%,rgba(255,255,255,0));pointer-events:none}
+.spine{position:absolute;left:0;top:0;bottom:0;width:10px;background:#1a1818;transform:rotateY(90deg) translateZ(-5px) translateX(-5px);transform-origin:left}
+.disc{position:absolute;height:62%;aspect-ratio:1;border-radius:50%;right:30%;top:15%;z-index:0;background:radial-gradient(circle,#0a0909 0 9%,#d9d4cc 10% 13%,#9b968e 14%,#e9e4dc 30%,#8d8981 55%,#cfcac2 75%,#6d6963);transform:rotate(0);animation:discspin 9s linear infinite;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.card.album:hover .case{animation-play-state:paused}
+@keyframes sway{from{transform:rotateY(-30deg) rotateX(8deg) rotateZ(-3deg)}to{transform:rotateY(-12deg) rotateX(4deg) rotateZ(-1deg)}}
+@keyframes discspin{to{transform:rotate(360deg)}}
+
+/* fans map */
+.fans{background:radial-gradient(60% 60% at 70% 40%,#2a0507,transparent 70%),var(--bg)}
+.fans-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;margin-bottom:clamp(8px,2vh,20px)}
+.fans-head .title,.fans-head .lede{margin:0}
+.map{position:relative;width:100%;max-width:calc((100vh - 300px) * 2);margin:0 auto;aspect-ratio:2/1}
+.map-bg{position:absolute;inset:0;width:100%;height:100%}
+.horn{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer;font-size:15px;line-height:28px;text-align:center;border-radius:50%;transition:transform .2s,background .2s;z-index:1}
+.horn::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(208,18,27,.35);animation:ping 2.6s ease-out infinite;animation-delay:var(--dl,0s);z-index:-1}
+.horn:hover,.horn.on{transform:translate(-50%,-50%) scale(1.5);background:rgba(208,18,27,.5);z-index:3}
+.horn.home{font-size:20px}
+.horn.home::after{content:"Karachi";position:absolute;left:50%;top:100%;transform:translateX(-50%);font:800 13px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(2.4);opacity:0}}
+.pop{position:absolute;z-index:5;width:min(320px,78vw);padding:16px 18px;border-radius:18px;background:rgba(14,12,12,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(208,18,27,.6);box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .3s,transform .3s;pointer-events:none}
+.pop.show{opacity:1;transform:none}
+.pop small{display:block;color:var(--red);font-weight:600;font-size:13px;margin-bottom:6px}
+.pop q{display:block;font:800 clamp(19px,1.8vw,24px)/1.12 var(--disp);text-transform:uppercase;quotes:"“" "”"}
+.pop span{display:block;margin-top:8px;color:var(--mute);font-size:12.5px}
+
+/* press clippings */
+.press-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clip{margin:0;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.clip img{width:100%;height:min(46vh,420px);object-fit:cover;object-position:50% 0;border-radius:16px;background:#fff;transform:rotate(-1.5deg);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .4s}
+.clip:nth-child(2) img{transform:rotate(1.5deg)}
+.clip:hover img{transform:rotate(0) scale(1.02)}
+.clip span{font-size:13px;color:var(--mute)}
+.clip b{color:var(--ink);font-weight:600;margin-right:6px}
+.press .plist{grid-template-columns:1fr 1fr}
+
+/* 3D merch */
+.spin3d{position:relative;height:min(44vh,420px);perspective:1100px;display:grid;place-items:center;margin-bottom:12px;border-radius:22px;background:radial-gradient(60% 55% at 50% 45%,#2b2726,#121010 75%)}
+.tee{position:relative;width:78%;height:86%;transform-style:preserve-3d;animation:turn 9s linear infinite}
+.tee.d2{animation-delay:-4.5s}
+.tee img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.tee .b{transform:rotateY(180deg)}
+.item:hover .tee,.item:focus-visible .tee{animation-play-state:paused}
+.floor{position:absolute;left:22%;right:22%;bottom:6%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);animation:floor 9s linear infinite}
+.cd{position:relative;width:62%;aspect-ratio:1;transform-style:preserve-3d;animation:rock 6s ease-in-out infinite alternate;box-shadow:20px 24px 30px rgba(0,0,0,.55)}
+.cd img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.cd::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(120deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0));border:1px solid rgba(255,255,255,.25)}
+.cd-edge{position:absolute;top:0;bottom:0;left:0;width:14px;background:linear-gradient(90deg,#222,#3a3a3a);transform-origin:left;transform:rotateY(90deg)}
+.tape{position:relative;width:46%;aspect-ratio:.62;transform-style:preserve-3d;animation:rock 6s -3s ease-in-out infinite alternate}
+.tape-card{position:absolute;inset:0;border-radius:4px;overflow:hidden;box-shadow:16px 22px 28px rgba(0,0,0,.55);transform:translateZ(6px)}
+.tape-card img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.tape-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%)}
+.tape-shell{position:absolute;inset:0;border-radius:4px;background:#1a1717;transform:translateZ(-6px)}
+@keyframes turn{to{transform:rotateY(360deg)}}
+@keyframes floor{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.45)}}
+@keyframes rock{from{transform:rotateY(-28deg) rotateX(6deg)}to{transform:rotateY(22deg) rotateX(2deg)}}
+.item b{margin-top:2px}
+
+/* Karachi map behind booking */
+.kmap{inset:0;opacity:.42}
+.kmap img{object-fit:cover}
+
 @media (max-width:900px){
+  .press-grid{grid-template-columns:1fr}
+  .press .plist{grid-template-columns:1fr}
+  .clip img{height:26vh}
+  .map-scroll{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,18px));padding-inline:max(5vw,18px)}
+  .map-scroll::-webkit-scrollbar{display:none}
+  .map{max-width:none;width:820px}
   .story-head,.rel-grid,.three-grid,.book-row,.revs{grid-template-columns:1fr}
   .vwrap{grid-template-columns:1fr}
   .vlist{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}
@@ -236,12 +315,14 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 @media (max-width:640px){
   body{font-size:15px}
   .title{font-size:clamp(44px,13vw,64px)}
-  .hero-bg img{object-position:30% 30%;animation:none}
+  .hero-bg{inset:0}
+  .hero-bg img{object-position:30% 0%;animation:none}
   .hero-in{width:78vw;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   .logo{max-height:26vh}
   .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card.now{grid-column:span 2}
   .card{height:clamp(110px,17vh,150px);border-radius:16px}
-  .card div{padding:10px 12px}
+  .card>div:last-child{padding:10px 12px}
   .card b{font-size:32px}
   .card span{font-size:12.5px}
   .story-head .lede{font-size:14px}
@@ -256,8 +337,9 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .stats b{font-size:46px}
   .score{grid-template-columns:minmax(0,1fr) 3.6em}
   .score i{grid-column:1/-1;grid-row:2}
-  .shop{gap:8px}
-  .item img{height:26vh;border-radius:14px}
+  .shop{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spin3d{height:20vh}
+
   .item b{font-size:16px}
   .item span{font-size:12px}
   .gallery figure{height:56vh;border-radius:16px}
@@ -265,9 +347,14 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .dock button{width:34px;height:40px}
   .dock button svg{width:18px;height:18px}
   .dock-tip{display:none}
+  .horn{width:20px;height:20px;font-size:11px;line-height:20px}
+  .horn::before{inset:4px}
+  .horn.home{font-size:15px}
+  .fans-head .lede{font-size:14px}
   .foot-logo{height:40px}
 }
 @media (prefers-reduced-motion:reduce){
+  .tee .b{display:none}
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important;transition-delay:0s!important}
   .draw{stroke-dashoffset:0}.fill{opacity:1}
 }
