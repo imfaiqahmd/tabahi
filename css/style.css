@@ -202,13 +202,13 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 /* booking */
 .booking{background:var(--red);color:#0a0909}
 .booking .title{max-width:12ch}
-.book-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.book-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
 .mail{display:block;font:900 clamp(28px,3.3vw,52px)/1 var(--disp);text-decoration:none;overflow-wrap:anywhere;margin-bottom:16px}
 .booking .btn:hover{background:#0a0909;color:var(--ink);border-color:#0a0909}
-.social{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.social a{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 16px;border-radius:14px;background:rgba(10,9,9,.1);text-decoration:none;font-weight:600}
-.social a::after{content:"↗"}
-.social a:hover{background:#0a0909;color:var(--ink)}
+.social{list-style:none;margin:0 -10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.social a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#0a0909;transition:background .2s,color .2s,transform .2s}
+.social svg{width:26px;height:26px;fill:currentColor}
+.social a:hover,.social a:focus-visible{background:#0a0909;color:var(--red,#d01219);transform:translateY(-2px)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(24px,5vh,56px);padding-top:20px;border-top:1.5px solid rgba(10,9,9,.3);font-size:14px}
 .foot-logo{height:54px;width:auto;margin-right:auto}
 .shock{height:.8em;width:auto;filter:invert(1);vertical-align:baseline}
@@ -461,7 +461,6 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .plist summary{min-height:42px}
   .plist details:nth-child(n+5){display:none}
   .s2-q{display:none}
-  .social a{min-height:40px}
   .foot{margin-top:14px}
   .mail{font-size:26px}
 }
@@ -581,4 +580,9 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .favs dt{display:block;font-size:11px;font-weight:600;color:var(--red);margin:0 0 1px}
   .favs dd{display:block;font-size:13px;line-height:1.3}
   .mem:hover img{transform:none}
+}
+@media (max-width:900px){
+  .social{gap:2px;justify-content:flex-start;margin:0 0 0 -8px}
+  .social a{width:42px;height:42px}
+  .social svg{width:24px;height:24px}
 }
