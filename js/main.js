@@ -344,6 +344,17 @@ snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .5; setSnd();
 bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
 bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
 snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; bgm.play().then(setSnd).catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
+let gainReady = false;
+const halfVolume = () => {
+  if (gainReady) return; gainReady = true;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC(), src = ctx.createMediaElementSource(bgm), g = ctx.createGain();
+    g.gain.value = .5; src.connect(g).connect(ctx.destination); bgm.volume = 1;
+    if (ctx.state === 'suspended') ctx.resume();
+  } catch (e) { bgm.volume = .5; }
+};
+bgm.addEventListener('play', halfVolume);
 const enter = sound => {
   gate.classList.add('out'); root.classList.add('entered');
   try { sessionStorage.setItem('tabahi-entered', sound ? 'sound' : 'quiet'); } catch (e) {}
