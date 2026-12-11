@@ -61,7 +61,7 @@ let cur = 0, lock = false, unlockAt = 0, lastWheel = 0, acc = 0, accT;
 const touchy = matchMedia('(pointer:coarse)').matches;
 const DUR = reduce ? 10 : touchy ? 800 : 1050;
 if (touchy) root.style.setProperty('--dur', '800ms');
-root.classList.add('fp');
+root.classList.add('fp', 'entered');
 
 const dock = $('dock');
 dock.innerHTML = `<button type="button" class="home-btn" data-go="0" aria-label="Home">${svg('home')}</button><button type="button" id="upBtn" aria-label="Previous section">${svg('up')}</button><button type="button" id="downBtn" aria-label="Next section">${svg('down')}</button>` +
@@ -103,7 +103,6 @@ const markFits = () => pages.forEach(p => { const s = p.querySelector('.pin'); i
 addEventListener('resize', markFits); addEventListener('load', markFits); setTimeout(markFits, 600);
 
 addEventListener('wheel', e => {
-  if (!root.classList.contains('entered')) { e.preventDefault(); return; }
   if (e.target.closest('.gallery,.map-scroll') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const dir = Math.sign(e.deltaY); if (!dir) return;
   if (!lock && canScroll(scroller(), dir)) return;
@@ -120,7 +119,6 @@ addEventListener('touchstart', e => {
   const s = scroller(); edgeOK = { down: !canScroll(s, 1), up: !canScroll(s, -1) };
 }, { passive: true });
 addEventListener('touchend', e => {
-  if (!root.classList.contains('entered')) return;
   const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX;
   if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy) || performance.now() - tStart > 900) return;
   if (lock && performance.now() < unlockAt - 250) return;
@@ -131,7 +129,6 @@ addEventListener('touchend', e => {
 
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select,[contenteditable]')) return;
-  if (!root.classList.contains('entered')) return;
   const k = e.key;
   let dir = 0;
   if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
@@ -333,45 +330,37 @@ if (!ALBUM3.length) {
   }
 }
 
-/* ---------------- Entry gate + background song ----------------
-   Browsers only allow sound after a click or tap, so the entry screen
-   doubles as the "turn it up" moment. */
-const bgm = $('bgm'), snd = $('snd'), gate = $('gate');
-let wantSound = true;
+/* ---------------- Background song ----------------
+   Plays quietly (25%). Browsers decide whether sound may start before the
+   visitor interacts: if they block it, the song starts on the first click,
+   tap or key press instead. */
+const bgm = $('bgm'), snd = $('snd');
+const VOL = .25;
+let wantSound = true, gainReady = false, actx = null;
 function pauseBgm() { if (bgm && !bgm.paused) { bgm.pause(); wantSound = false; setSnd(); } }
 const setSnd = () => { const on = !bgm.paused; snd.classList.toggle('on', on); snd.innerHTML = svg(on ? 'sound' : 'mute'); snd.setAttribute('aria-label', on ? 'Pause Run For Your Life' : 'Play Run For Your Life'); };
-snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .5; setSnd();
-bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
-bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
-snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; bgm.play().then(setSnd).catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
-let gainReady = false;
-const halfVolume = () => {
+const lower = () => {
   if (gainReady) return; gainReady = true;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AC(), src = ctx.createMediaElementSource(bgm), g = ctx.createGain();
-    g.gain.value = .5; src.connect(g).connect(ctx.destination); bgm.volume = 1;
-    if (ctx.state === 'suspended') ctx.resume();
-  } catch (e) { bgm.volume = .5; }
+    const ctx = actx = new AC(), src = ctx.createMediaElementSource(bgm), g = ctx.createGain();
+    g.gain.value = VOL; src.connect(g).connect(ctx.destination); bgm.volume = 1;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  } catch (e) { bgm.volume = VOL; }
 };
-bgm.addEventListener('play', halfVolume);
-const enter = sound => {
-  gate.classList.add('out'); root.classList.add('entered');
-  try { sessionStorage.setItem('tabahi-entered', sound ? 'sound' : 'quiet'); } catch (e) {}
-  wantSound = sound;
-  if (sound) bgm.play().then(setSnd).catch(() => {});
-  setTimeout(() => { gate.hidden = true; markFits(); }, 900);
+bgm.volume = VOL;
+snd.hidden = false; dock.classList.add('has-snd'); setSnd();
+bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
+bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
+const startSong = () => { lower(); if (actx && actx.state === 'suspended') actx.resume().catch(() => {}); if (!wantSound || !bgm.paused) return Promise.resolve(); return bgm.play().then(setSnd); };
+snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; startSong().catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
+const unlockEvents = ['pointerdown', 'keydown', 'touchend'];
+const onFirst = e => {
+  if (e.target.closest && e.target.closest('#snd')) return;
+  unlockEvents.forEach(t => removeEventListener(t, onFirst, true));
+  startSong().catch(() => {});
 };
-$('enterSound').addEventListener('click', () => enter(true));
-$('enterQuiet').addEventListener('click', () => enter(false));
-let seen = null; try { seen = sessionStorage.getItem('tabahi-entered'); } catch (e) {}
-if (seen || location.hash.length > 1) {
-  gate.hidden = true; root.classList.add('entered');
-  if (seen !== 'quiet') {
-    const first = e => { if (e.target.closest && e.target.closest('#snd')) return; removeEventListener('pointerdown', first); removeEventListener('keydown', first); if (wantSound) bgm.play().then(setSnd).catch(() => {}); };
-    addEventListener('pointerdown', first); addEventListener('keydown', first);
-  }
-} else { $('enterSound').focus(); }
+lower(); bgm.play().then(() => { setSnd(); }).catch(() => { unlockEvents.forEach(t => addEventListener(t, onFirst, true)); });
 
 /* Social links */
 const S = [['Spotify','https://open.spotify.com/artist/0qx95WVvWqed2z34wQYYgc'],['Bandcamp','https://tabahi.bandcamp.com'],['Apple Music','https://music.apple.com/us/artist/tabahi/1552967491'],['YouTube','https://www.youtube.com/channel/UCsjYhfhiqVqUNXXaq7zhK7w'],['Instagram','https://www.instagram.com/tabahithrash/'],['Facebook','https://www.facebook.com/tabahithrash'],['Deezer','https://www.deezer.com/en/artist/122967222'],['X / Twitter','https://twitter.com/tabahithrash']];

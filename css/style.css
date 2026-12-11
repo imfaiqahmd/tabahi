@@ -352,8 +352,6 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .gate-quiet:hover{color:var(--ink)}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
 @keyframes gatepulse{50%{filter:drop-shadow(0 0 70px rgba(208,18,27,.7))}}
-.fp:not(.entered) .hero .draw,.fp:not(.entered) .hero .fill,.fp:not(.entered) .hero .sweep{animation-play-state:paused}
-.fp:not(.entered) .hero .a{opacity:0}
 .more{margin-top:10px;display:none}
 
 @media (max-width:900px){
