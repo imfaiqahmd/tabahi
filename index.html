@@ -16,6 +16,16 @@
 </head>
 <body>
 
+<div class="gate" id="gate" role="dialog" aria-label="Welcome">
+  <div class="gate-in">
+    <img src="img/logo-3d.png" alt="Tabahi" class="gate-logo">
+    <p class="gate-sub">Thrash metal from Karachi, Pakistan</p>
+    <button type="button" class="gate-btn" id="enterSound"><span class="eq"><i></i><i></i><i></i><i></i></span>Enter with sound</button>
+    <p class="gate-np">Now playing: “Run For Your Life”</p>
+    <button type="button" class="gate-quiet" id="enterQuiet">Enter without sound</button>
+  </div>
+</div>
+
 <div class="track" id="track">
 
 <!-- 1 HERO -->
@@ -55,17 +65,17 @@
       <p class="label a" style="--i:0">The story</p>
       <h2 class="title a" style="--i:1">Thrash in a city that calls it <em>Satan’s music</em></h2>
       <p class="lede a" style="--i:2">Tabahi means destruction in Urdu. Faiq Ahmed started the band in Karachi in 2005, where metal has almost no industry behind it and stays underground. At home people are skeptical; abroad, metalheads in 80+ countries found us online, and in 2025 our story ran in 24.hu and Courrier international.</p>
-      <blockquote class="s2-q a" style="--i:4">“We live in a country where even tuning guitars is viewed with suspicion.”<cite>Faiq Ahmed, to 24.hu, 2025</cite></blockquote>
+      <blockquote class="s2-q a" style="--i:4">“Metal can be a catalyst for transformation.”<cite>Faiq Ahmed, to All Time Metal, 2023</cite></blockquote>
     </div>
     <div class="s2-right">
       <h3 class="a" style="--i:3">What the songs are about</h3>
       <ul class="themes">
         <li class="a" style="--i:4"><b>Politricks</b><span>Corrupt politics and a democracy that only exists on paper.</span></li>
         <li class="a" style="--i:5"><b>Run For Your Life</b><span>Surviving the streets of Karachi, shot where it happens.</span></li>
-        <li class="a" style="--i:6"><b>Kingpin</b><span>The manipulator who rules through lies and mobs.</span></li>
-        <li class="a" style="--i:7"><b>Survive or Die</b><span>Veterans and freedom fighters, and what they carry home.</span></li>
-        <li class="a" style="--i:8"><b>Obsidian</b><span>Defiance against everyone who said metal has no place here.</span></li>
-        <li class="a" style="--i:9"><b>Lal Shahbaz Qalandar</b><span>A Sufi saint’s message of love and peace, at thrash speed.</span></li>
+        <li class="a" style="--i:6"><b>Fatwa</b><span>A power that rules through fear, drones and bombs.</span></li>
+        <li class="a" style="--i:7"><b>Virgin Bomber</b><span>A young man radicalised into a suicide bomber, and the faith he betrays.</span></li>
+        <li class="a" style="--i:8"><b>Survive or Die</b><span>Veterans and freedom fighters, and what they carry home.</span></li>
+        <li class="a" style="--i:9"><b>Obsidian</b><span>Defiance against everyone who said metal has no place here.</span></li>
       </ul>
     </div>
   </div></div>
@@ -76,7 +86,7 @@
   <div class="pin"><div class="wrap">
     <h2 class="title tl-title a" style="--i:0">Twenty years, seven chapters</h2>
     <ol class="tl">
-      <li class="card a" style="--i:2"><img src="img/dsc00620.jpg" alt=""><div><b>2005</b><span>Faiq Ahmed starts Tabahi in Karachi</span></div></li>
+      <li class="card a" style="--i:2"><img class="mid" src="img/lineup-2005.jpg" alt=""><div><b>2005</b><span>Faiq Ahmed starts Tabahi in Karachi</span></div></li>
       <li class="card a" style="--i:3"><img src="img/lineup-2012.jpg" alt=""><div><b>2012</b><span><i>Fatwa</i>, the debut EP</span></div></li>
       <li class="card album a" style="--i:4"><div class="stage" aria-hidden="true"><div class="disc"></div><div class="case"><img src="img/cover-art2014.jpg" alt=""><i class="spine"></i></div></div><div><b>2014</b><span><i>Tabahi</i>, Pakistan’s first thrash metal album</span></div></li>
       <li class="card a" style="--i:5"><img class="top" src="img/photo-1.jpg" alt=""><div><b>2022</b><span>“Run For Your Life”, shot on Karachi’s streets</span></div></li>
@@ -194,7 +204,7 @@
           <figure class="clip a" style="--i:2"><img src="img/press-courrier.jpg" alt="Courrier international page about Tabahi"><span><b>Courrier international</b> France, June 2025</span></figure>
         </div>
       </div>
-      <div class="plist a" style="--i:3" id="plist"></div>
+      <div class="a" style="--i:3"><div class="plist" id="plist"></div><button type="button" class="btn more" id="morePress">All press</button></div>
     </div>
   </div></div>
 </section>

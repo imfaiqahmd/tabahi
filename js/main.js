@@ -58,7 +58,9 @@ const root = document.documentElement, track = $('track');
 const pages = [...document.querySelectorAll('.page')];
 const N = pages.length;
 let cur = 0, lock = false, unlockAt = 0, lastWheel = 0, acc = 0, accT;
-const DUR = reduce ? 10 : 1050;
+const touchy = matchMedia('(pointer:coarse)').matches;
+const DUR = reduce ? 10 : touchy ? 800 : 1050;
+if (touchy) root.style.setProperty('--dur', '800ms');
 root.classList.add('fp');
 
 const dock = $('dock');
@@ -96,9 +98,12 @@ const go = n => {
   if (typeof autoFans === 'function') autoFans();
 };
 const scroller = () => pages[cur].querySelector('.pin');
-const canScroll = (el, dir) => el && el.scrollHeight > el.clientHeight + 2 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2);
+const canScroll = (el, dir) => el && !el.classList.contains('fits') && el.scrollHeight > el.clientHeight + 30 && (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 4 : el.scrollTop > 4);
+const markFits = () => pages.forEach(p => { const s = p.querySelector('.pin'); if (s) { s.classList.remove('fits'); if (s.scrollHeight <= s.clientHeight + 30) { s.classList.add('fits'); s.scrollTop = 0; } } });
+addEventListener('resize', markFits); addEventListener('load', markFits); setTimeout(markFits, 600);
 
 addEventListener('wheel', e => {
+  if (!root.classList.contains('entered')) { e.preventDefault(); return; }
   if (e.target.closest('.gallery,.map-scroll') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const dir = Math.sign(e.deltaY); if (!dir) return;
   if (!lock && canScroll(scroller(), dir)) return;
@@ -115,9 +120,10 @@ addEventListener('touchstart', e => {
   const s = scroller(); edgeOK = { down: !canScroll(s, 1), up: !canScroll(s, -1) };
 }, { passive: true });
 addEventListener('touchend', e => {
+  if (!root.classList.contains('entered')) return;
   const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX;
   if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy) || performance.now() - tStart > 900) return;
-  if (lock && performance.now() < unlockAt) return;
+  if (lock && performance.now() < unlockAt - 250) return;
   lock = false;
   if (dy > 0 && edgeOK.down) go(cur + 1);
   if (dy < 0 && edgeOK.up) go(cur - 1);
@@ -125,6 +131,7 @@ addEventListener('touchend', e => {
 
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (!root.classList.contains('entered')) return;
   const k = e.key;
   let dir = 0;
   if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) dir = 1;
@@ -285,6 +292,8 @@ const P = [
 ];
 $('plist').innerHTML = P.map(p => `<details><summary>${esc(p[0])}<span>${esc(p[1])}</span></summary><p>${esc(p[2])}${p[3] ? ` <a href="${esc(p[3])}">Read ↗</a>` : ''}</p></details>`).join('');
 
+$('morePress').addEventListener('click', e => { $('plist').classList.add('all'); e.currentTarget.hidden = true; markFits(); });
+
 /* ---------------- Gallery ---------------- */
 const G = [['faiq-shirt','Faiq in the Politricks shirt'],['daniyal-band','Daniyal with the white bass'],['crowd','With kids in a Karachi neighbourhood'],['truck-yellow','Horns up in front of a painted truck'],['studio','In the studio with guitar and bass'],['truck-tree','Under a tree with painted trucks'],['dsc00612','Both members looking up from an alley'],['dsc00420','Daniyal mid-shout in an alley'],['dsc00465','Faiq with the blue Explorer'],['photo-3','Walking an empty Karachi street'],['dsc00442','Daniyal in a wired alley'],['photo-2','Among the electricity meters'],['dsc00620','Faiq from above'],['dsc00493','In front of the meter wall'],['photo-1','A street of closed shutters'],['early-lineup','An early lineup']];
 const gal = $('gallery');
@@ -324,26 +333,34 @@ if (!ALBUM3.length) {
   }
 }
 
-/* ---------------- Background song ----------------
-   Browsers only allow sound after the visitor clicks, taps or presses a key,
-   so the song starts on the first interaction. Put the file at
-   audio/run-for-your-life.mp3 and the sound button appears in the dock. */
-const bgm = $('bgm'), snd = $('snd');
+/* ---------------- Entry gate + background song ----------------
+   Browsers only allow sound after a click or tap, so the entry screen
+   doubles as the "turn it up" moment. */
+const bgm = $('bgm'), snd = $('snd'), gate = $('gate');
 let wantSound = true;
 function pauseBgm() { if (bgm && !bgm.paused) { bgm.pause(); wantSound = false; setSnd(); } }
 const setSnd = () => { const on = !bgm.paused; snd.classList.toggle('on', on); snd.innerHTML = svg(on ? 'sound' : 'mute'); snd.setAttribute('aria-label', on ? 'Pause Run For Your Life' : 'Play Run For Your Life'); };
-fetch(bgm.getAttribute('src'), { method: 'HEAD' }).then(r => {
-  if (!r.ok) return;
-  snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .55;
-  const first = e => {
-    if (e.target.closest && e.target.closest('#snd')) return;
-    removeEventListener('pointerdown', first); removeEventListener('keydown', first);
-    if (wantSound) bgm.play().then(setSnd).catch(() => {});
-  };
-  addEventListener('pointerdown', first); addEventListener('keydown', first);
-  snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; bgm.play().then(setSnd).catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
-  bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
-}).catch(() => {});
+snd.hidden = false; dock.classList.add('has-snd'); bgm.volume = .6; setSnd();
+bgm.addEventListener('pause', setSnd); bgm.addEventListener('play', setSnd);
+bgm.addEventListener('error', () => { snd.hidden = true; dock.classList.remove('has-snd'); });
+snd.addEventListener('click', () => { if (bgm.paused) { wantSound = true; bgm.play().then(setSnd).catch(() => {}); } else { bgm.pause(); wantSound = false; setSnd(); } });
+const enter = sound => {
+  gate.classList.add('out'); root.classList.add('entered');
+  try { sessionStorage.setItem('tabahi-entered', sound ? 'sound' : 'quiet'); } catch (e) {}
+  wantSound = sound;
+  if (sound) bgm.play().then(setSnd).catch(() => {});
+  setTimeout(() => { gate.hidden = true; markFits(); }, 900);
+};
+$('enterSound').addEventListener('click', () => enter(true));
+$('enterQuiet').addEventListener('click', () => enter(false));
+let seen = null; try { seen = sessionStorage.getItem('tabahi-entered'); } catch (e) {}
+if (seen || location.hash.length > 1) {
+  gate.hidden = true; root.classList.add('entered');
+  if (seen !== 'quiet') {
+    const first = e => { if (e.target.closest && e.target.closest('#snd')) return; removeEventListener('pointerdown', first); removeEventListener('keydown', first); if (wantSound) bgm.play().then(setSnd).catch(() => {}); };
+    addEventListener('pointerdown', first); addEventListener('keydown', first);
+  }
+} else { $('enterSound').focus(); }
 
 /* Social links */
 const S = [['Spotify','https://open.spotify.com/artist/0qx95WVvWqed2z34wQYYgc'],['Bandcamp','https://tabahi.bandcamp.com'],['Apple Music','https://music.apple.com/us/artist/tabahi/1552967491'],['YouTube','https://www.youtube.com/channel/UCsjYhfhiqVqUNXXaq7zhK7w'],['Instagram','https://www.instagram.com/tabahithrash/'],['Facebook','https://www.facebook.com/tabahithrash'],['Deezer','https://www.deezer.com/en/artist/122967222'],['X / Twitter','https://twitter.com/tabahithrash']];
