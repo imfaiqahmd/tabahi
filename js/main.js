@@ -298,7 +298,7 @@ const FAN = [
   'No disrespect to Metallica, but musically better than Lux Æterna.'
 ];
 const LOCAL = FAN.filter(f => Array.isArray(f)), POOL = FAN.filter(f => !Array.isArray(f));
-const map = $('map'), pop = $('pop'), ms = $('mapScroll');
+const map = $('map'), pop = $('pop'), ms = $('mapScroll'), fanCard = $('fanCard');
 const W0 = 1000, H0 = 500;
 map.insertAdjacentHTML('beforeend', PTS.map((p, i) => `<button type="button" class="horn${p.n === 'Pakistan' ? ' home' : ''}" data-h="${i}" style="left:${(p.x / W0 * 100).toFixed(2)}%;top:${(p.y / H0 * 100).toFixed(2)}%;--dl:${(i * 0.37 % 2.6).toFixed(2)}s" aria-label="${esc(p.n)}">🤘</button>`).join(''));
 const horns = [...map.querySelectorAll('.horn')];
@@ -316,9 +316,13 @@ const showFan = (i, auto) => {
   if (left + pw > mw) left = x - pw - 18;
   if (left < 0) left = Math.max(0, Math.min(mw - pw, x - pw / 2));
   if (top < 0) top = y + 18;
-  if (innerWidth < 640) { left = x - pw / 2; ms.scrollTo({ left: x - ms.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+  if (innerWidth < 640) { ms.scrollTo({ left: x - ms.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
   pop.style.left = left + 'px'; pop.style.top = top + 'px';
   pop.classList.add('show');
+  if (innerWidth < 640) {
+    fanCard.classList.add('fade');
+    setTimeout(() => { fanCard.innerHTML = `<small>${esc(home ? 'Karachi, Pakistan' : p.n)}</small><q>${esc(q)}</q>${home ? '<span>Tabahi, in Courrier international, 2025</span>' : ''}`; fanCard.classList.remove('fade'); }, 180);
+  }
   clearTimeout(popHide); if (auto) popHide = setTimeout(() => pop.classList.remove('show'), 3600);
 };
 map.addEventListener('click', e => {
@@ -327,14 +331,18 @@ map.addEventListener('click', e => {
   else { pop.classList.remove('show'); horns.forEach(h => h.classList.remove('on')); }
 });
 const fanPage = pages.findIndex(p => p.id === 'fans');
+const fanOrder = [...horns.keys()].sort((a, b) => ((a * 7919) % 101) - ((b * 7919) % 101));
+let fk = -1;
+const fanStep = (d, auto) => { fk = (fk + d + fanOrder.length) % fanOrder.length; showFan(fanOrder[fk], auto && innerWidth >= 640); };
+$('fanNext').addEventListener('click', () => { clearInterval(fanTimer); fanTimer = null; fanStep(1, false); });
+$('fanPrev').addEventListener('click', () => { clearInterval(fanTimer); fanTimer = null; fanStep(-1, false); });
 const centerMap = () => { if (ms.scrollWidth > ms.clientWidth) ms.scrollLeft = (680 / 1000) * map.clientWidth - ms.clientWidth / 2; };
 const autoFans = () => {
   centerMap();
   clearInterval(fanTimer); fanTimer = null;
   if (cur !== fanPage || reduce) return;
-  let k = 0; const order = [...horns.keys()].sort((a, b) => ((a * 7919) % 97) - ((b * 7919) % 97));
-  setTimeout(() => { if (cur === fanPage) showFan(order[k++ % order.length], true); }, 1400);
-  fanTimer = setInterval(() => { if (cur === fanPage) showFan(order[k++ % order.length], true); }, 4200);
+  setTimeout(() => { if (cur === fanPage) fanStep(1, true); }, 1400);
+  fanTimer = setInterval(() => { if (cur === fanPage) fanStep(1, true); }, innerWidth < 640 ? 5200 : 4200);
 };
 autoFans();
 
@@ -345,6 +353,8 @@ const P = [
   ['Marunouchi Muzik Magazine', 'Japan, 2023', 'Album review (10/10) and interview with Faiq Ahmed.', 'https://sin23ou.heavy.jp/?p=20115'],
   ['Sputnikmusic', 'US, 2025', 'User review, 4.0: old-school thrash with modern, organic production.', 'https://www.sputnikmusic.com/review/89435/Tabahi-Thrash-for-Justice'],
   ['Metal Archives', 'Worldwide, 2025', 'User review, 80%.', 'https://www.metal-archives.com/albums/Tabahi/Thrash_for_Justice/1166355'],
+  ['Terapija.net', 'Slovenia, 2014–22', 'Interview in 2014; “Run For Your Life” feature in 2022.', 'http://www.terapija.net/english.asp?ID=31518'],
+  ['MHF Mag', 'Online, 2016', 'Review of the self-titled debut.', 'https://mhf-mag.com/tabahis-self-titled-debut-review/'],
   ['Unite Asia', 'Asia, 2021–23', 'Six features, from “Hona Hai” to Thrash for Justice.', 'https://uniteasia.org/come-celebrate-pakistani-thrash-metal-act-tabahis-second-full-length-pakistan/'],
   ['Metal Temple', 'Greece, 2023', 'Album review.', 'https://metal-temple.com/?p=128476'],
   ['All Time Metal', 'Greece, 2023', 'Interview with Faiq Ahmed on making metal in Karachi.', 'https://alltimemetal.blogspot.com/2023/10/tabahi-name-means-destruction-only.html'],
