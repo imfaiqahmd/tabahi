@@ -464,3 +464,6 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
   .foot{margin-top:14px}
   .mail{font-size:26px}
 }
+/* small shirt tiles stay still: front of the shirt only */
+.mini .tee{animation:none;transform:none}
+.mini .tee .b{display:none}
