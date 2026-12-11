@@ -207,7 +207,7 @@ blockquote cite{display:block;font:400 14px Geist,sans-serif;text-transform:none
 .booking .btn:hover{background:#0a0909;color:var(--ink);border-color:#0a0909}
 .social{list-style:none;margin:0 -10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
 .social a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#0a0909;transition:background .2s,color .2s,transform .2s}
-.social svg{width:26px;height:26px;fill:currentColor}
+.social svg{width:26px;height:26px;fill:currentColor;stroke:none}
 .social a:hover,.social a:focus-visible{background:#0a0909;color:var(--red,#d01219);transform:translateY(-2px)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(24px,5vh,56px);padding-top:20px;border-top:1.5px solid rgba(10,9,9,.3);font-size:14px}
 .foot-logo{height:54px;width:auto;margin-right:auto}
